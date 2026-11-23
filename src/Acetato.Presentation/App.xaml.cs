@@ -13,6 +13,7 @@ using Acetato.Infrastructure.Input;
 using Acetato.Infrastructure.Monitors;
 using Acetato.Infrastructure.Overlay;
 using Acetato.Infrastructure.Settings;
+using Acetato.Infrastructure.Startup;
 using Acetato.Presentation.Diagnostics;
 using Acetato.Presentation.Lifetime;
 using Acetato.Presentation.Overlay;
@@ -259,6 +260,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IMonitorService, Win32MonitorService>();
         services.AddSingleton<ICursorPositionProvider, Win32CursorPositionProvider>();
         services.AddSingleton<IModifierKeyState, Win32ModifierKeyState>();
+        services.AddSingleton<IStartupRegistration>(sp => RegistryStartupRegistration.ForCurrentUser(Logger<RegistryStartupRegistration>(sp)));
     }
 
     private static ILogger<T> Logger<T>(IServiceProvider services) => services.GetRequiredService<ILogger<T>>();
