@@ -1163,6 +1163,56 @@ Escenario: Texto vacío
 ```
 **Notas técnicas:** Spec en [`specs/15-degradado-en-texto.md`](./specs/15-degradado-en-texto.md). `DiagonalGradientBrush` (compartido con el cursor de tinta) y `TextAnnotationBehavior`. Fuera de alcance: degradado en el láser, por letra y elegir el par aparte.
 
+#### HU-37 — Abrir al iniciar Windows
+- **Épica:** EP-03 · **Prioridad:** Should · **Estimación:** 3
+- **Narrativa:**
+  Como presentador, quiero que Acetato quede abierto y escondido desde que prendo el equipo, para usar sus atajos sin abrirlo antes.
+
+**Criterios de aceptación**
+```
+Escenario: Apagado de entrada
+  Dado que nunca toqué la opción
+  Cuando abro Ajustes
+  Entonces «Abrir al iniciar Windows» está apagado.
+
+Escenario: Abrir escondido
+  Dado que encendí «Abrir al iniciar Windows»
+  Cuando inicio sesión en Windows
+  Entonces Acetato abre solo con el ícono junto al reloj
+  Y Ctrl+Alt+D lo muestra en modo dibujo.
+
+Escenario: Desactivado desde Windows
+  Dado que lo desactivé en el Administrador de tareas
+  Cuando abro Ajustes
+  Entonces la opción aparece apagada.
+```
+**Notas técnicas:** Spec en [`specs/16-bienvenida-y-abrir-al-iniciar.md`](./specs/16-bienvenida-y-abrir-al-iniciar.md). Valor `Acetato` en `HKCU\…\CurrentVersion\Run` con el argumento `--background`; el estado lo guarda Windows, no `settings.json`. Fuera de alcance: el mecanismo de la Store (MSIX).
+
+#### HU-38 — Bienvenida
+- **Épica:** EP-03 · **Prioridad:** Should · **Estimación:** 3
+- **Narrativa:**
+  Como usuario nuevo, quiero ver al abrir Acetato por primera vez los atajos clave y dónde queda la app, para no quedarme atrapado en el modo dibujo.
+
+**Criterios de aceptación**
+```
+Escenario: Primera vez
+  Dado que nunca abrí Acetato
+  Cuando aparece la barra
+  Entonces debajo sale una tarjeta con Mostrar u ocultar, Volver a usar la pantalla y Plegar la barra
+  Y dice que Acetato sigue junto al reloj y que los atajos se cambian en Ajustes.
+
+Escenario: Entendido
+  Dado que la tarjeta está abierta
+  Cuando pulso «Entendido» y reinicio Acetato
+  Entonces la tarjeta ya no sale.
+
+Escenario: Volver a verla
+  Dado que ya cerré la tarjeta
+  Cuando pulso «Ver bienvenida» en Ajustes
+  Entonces la tarjeta vuelve a salir bajo la barra.
+```
+**Notas técnicas:** Spec en [`specs/16-bienvenida-y-abrir-al-iniciar.md`](./specs/16-bienvenida-y-abrir-al-iniciar.md). `WelcomeGuide` (Application) y sección `welcome` de `settings.json`. `Popup` bajo la barra que la sigue al arrastrarla. Fuera de alcance: recorrido paso a paso y «Ver bienvenida» en la bandeja.
+
 ---
 
 ## Definition of Done (global)
