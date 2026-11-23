@@ -59,9 +59,10 @@ public sealed class SettingsWindowSmokeTests
             "Solo al dibujar",
             "Acerca de",
             "Acetato 0.9.0",
-            "Crea un .zip en el escritorio para enviarlo a soporte");
-        texts[^1].Should().Be("Crea un .zip en el escritorio para enviarlo a soporte");
-        buttons.Should().Contain(["Copiar versión", "Reportar problema"]);
+            "Crea un .zip en el escritorio para enviarlo a soporte",
+            "Ver bienvenida");
+        texts[^1].Should().Be("Ver bienvenida");
+        buttons.Should().Contain(["Copiar versión", "Reportar problema", "Ver bienvenida"]);
     }
 
     // Carga la ventana, hace el layout de su contenido y lee lo que pide el test.

@@ -1,6 +1,7 @@
 using Acetato.Application.Abstractions;
 using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
+using Acetato.Application.Welcome;
 using Acetato.Presentation.Settings;
 using Acetato.Presentation.ViewModels;
 using FluentAssertions;
@@ -14,6 +15,7 @@ public sealed class SettingsAboutTests : IDisposable
 {
     private readonly IClipboardWriter _clipboard = Substitute.For<IClipboardWriter>();
     private readonly IProblemReportWriter _reports = Substitute.For<IProblemReportWriter>();
+    private readonly WelcomeGuide _welcome = TestWelcome.Guide(seen: true);
     private readonly HotkeyCoordinator _coordinator = TestCoordinators.Started();
     private readonly SettingsViewModel _settings;
 
@@ -23,7 +25,15 @@ public sealed class SettingsAboutTests : IDisposable
             Substitute.For<IWindowDragHandler>(),
             new SettingsDrawingServices(new DrawingSettings(), Substitute.For<IDrawingPreferencesStore>()),
             Substitute.For<IStartupRegistration>(),
-            TestAbout.Services(_clipboard, _reports));
+            TestAbout.Services(_clipboard, _reports, _welcome));
+
+    [Fact]
+    public void See_welcome_opens_the_card_even_if_it_was_seen()
+    {
+        _settings.ShowWelcomeCommand.Execute(null);
+
+        _welcome.IsOpen.Should().BeTrue();
+    }
 
     [Fact]
     public void Shows_the_screen_version_without_the_commit()

@@ -176,6 +176,13 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ReportStatus = result.Succeeded ? ReportSaved : ReportFailed;
     }
 
+    /// <summary>
+    /// «Ver bienvenida» (HU-38): abre la tarjeta bajo la barra aunque ya se haya visto. Si
+    /// la barra está escondida, sale con ella al mostrarla.
+    /// </summary>
+    [RelayCommand]
+    private void ShowWelcome() => _about.Welcome.Show();
+
     // Guarda el bloque Dibujo entero: cada opción conserva la otra.
     private void SavePreferences() =>
         _preferences.Save(new DrawingPreferences(_drawing.InkPairsEnabled, _drawing.FreeResize));

@@ -2,7 +2,7 @@
   Ventana Ajustes (HU-21). Ventana normal (no overlay): aparece en la barra de
   tareas y queda encima del overlay. Sin barra de título de Windows: título
   propio arrastrable con WindowDragBehavior y botón Cerrar. Bloques Inicio (HU-37) y Dibujo (HU-27),
-  la lista de atajos y Acerca de (HU-33). Code-behind solo con InitializeComponent (MVVM estricto).
+  la lista de atajos y Acerca de (HU-33, con Ver bienvenida de HU-38). Code-behind solo con InitializeComponent (MVVM estricto).
 -->
 <Window x:Class="Acetato.Presentation.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -127,6 +127,11 @@
                             Content="Reportar problema" Command="{Binding ReportProblemCommand}" />
                 </Grid>
                 <TextBlock Style="{StaticResource SettingsHint}" Text="{Binding ReportStatus}" />
+                <!-- Ver bienvenida (HU-38): vuelve a abrir la tarjeta bajo la barra. -->
+                <Grid MinHeight="30">
+                    <Button HorizontalAlignment="Left" Margin="-8,0,0,0" Style="{StaticResource SettingsTextButton}"
+                            Content="Ver bienvenida" Command="{Binding ShowWelcomeCommand}" />
+                </Grid>
             </StackPanel>
         </ScrollViewer>
 
