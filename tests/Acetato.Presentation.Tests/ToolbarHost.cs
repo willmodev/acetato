@@ -52,7 +52,8 @@ internal static class ToolbarHost
                 Substitute.For<IStartupRegistration>(),
                 TestAbout.Services()));
         var chrome = new ToolbarChrome(dragHandler, launcher, shortcuts, layout, whiteboard);
-        using var viewModel = new ToolbarViewModel(broadcaster, settings, controller, chrome);
+        using var welcome = TestWelcome.Card(controller, shortcuts);
+        using var viewModel = new ToolbarViewModel(broadcaster, settings, controller, chrome, welcome);
         return work(new ToolbarContext(settings, controller, layout, viewModel, whiteboard, canvas));
     }
 }

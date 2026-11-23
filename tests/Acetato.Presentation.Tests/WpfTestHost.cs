@@ -20,6 +20,7 @@ internal static class WpfTestHost
         "Resources/Icons.xaml",
         "Resources/ToolbarStyles.xaml",
         "Resources/SettingsStyles.xaml",
+        "Resources/WelcomeStyles.xaml",
     ];
 
     private static readonly Lazy<Dispatcher> Host = new(StartHost);

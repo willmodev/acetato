@@ -63,9 +63,11 @@ public sealed partial class ToolbarViewModel : ObservableObject, IDisposable
         OverlayBroadcaster broadcaster,
         IDrawingSettings settings,
         IOverlayController controller,
-        ToolbarChrome chrome)
+        ToolbarChrome chrome,
+        WelcomeCardViewModel welcome)
     {
         ArgumentNullException.ThrowIfNull(chrome);
+        Welcome = welcome;
         _broadcaster = broadcaster;
         _settingsLauncher = chrome.SettingsLauncher;
         _layout = chrome.Layout;
@@ -100,6 +102,9 @@ public sealed partial class ToolbarViewModel : ObservableObject, IDisposable
 
     /// <summary>Inicia el arrastre nativo de la ventana desde el grip.</summary>
     public IWindowDragHandler DragHandler { get; }
+
+    /// <summary>La tarjeta de bienvenida bajo la barra (HU-38).</summary>
+    public WelcomeCardViewModel Welcome { get; }
 
     /// <summary>Tooltip del grip de arrastre.</summary>
     public ShortcutHint MoveHint { get; }

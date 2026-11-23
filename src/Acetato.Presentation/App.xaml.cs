@@ -6,6 +6,7 @@ using Acetato.Application.Hotkeys;
 using Acetato.Application.Overlay;
 using Acetato.Application.Session;
 using Acetato.Application.Startup;
+using Acetato.Application.Welcome;
 using Acetato.Domain;
 using Acetato.Infrastructure.Capture;
 using Acetato.Infrastructure.Hotkeys;
@@ -307,6 +308,8 @@ public partial class App : System.Windows.Application
         services.AddSingleton<SessionMemory>();
         services.AddSingleton<ToolbarShortcuts>();
         services.AddSingleton<ToolbarChrome>();
+        services.AddSingleton<WelcomeGuide>();
+        services.AddSingleton<WelcomeCardViewModel>();
         services.AddSingleton<ToolbarViewModel>();
         services.AddSingleton<ToolbarWindow>();
         services.AddSingleton<IToolbarSurface, ToolbarWindowSurface>();
