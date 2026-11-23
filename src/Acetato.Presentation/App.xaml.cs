@@ -267,6 +267,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IHotkeySettingsStore>(sp => new JsonHotkeySettingsStore(Logger<JsonHotkeySettingsStore>(sp)));
         services.AddSingleton<IDrawingPreferencesStore>(sp => new JsonDrawingPreferencesStore(Logger<JsonDrawingPreferencesStore>(sp)));
         services.AddSingleton<ILastSessionStore>(sp => new JsonLastSessionStore(Logger<JsonLastSessionStore>(sp)));
+        services.AddSingleton<IWelcomeStore>(sp => new JsonWelcomeStore(Logger<JsonWelcomeStore>(sp)));
         services.AddSingleton<IToolbarWindowPlacer, Win32ToolbarWindowPlacer>();
         services.AddSingleton<IHotkeyNotifier, ToastHotkeyNotifier>();
         services.AddSingleton<IMonitorService, Win32MonitorService>();
