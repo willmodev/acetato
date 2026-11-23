@@ -64,8 +64,8 @@ multi-monitor con DPI mixto, atajos configurables, recordar la sesión.
 | B4 | **Manejo global de errores + registro (log)** | Hoy un error inesperado cierra la app sin dejar rastro. Con clientes que pagan hay que poder diagnosticar ("envíame el archivo de log"). | 1–2 días |
 | B5 | **Una sola instancia** | Si se abre dos veces, la segunda pelea por los atajos (ya vimos ese problema con los procesos "zombi" en desarrollo). | 0,5 día |
 | B6 | **Versión visible + "Acerca de"** | Soporte y actualizaciones necesitan saber qué versión tiene el usuario. Hoy el proyecto no declara versión. | 0,5 día |
-| B7 | **Iniciar con Windows (opcional, apagado por defecto)** | Una app de bandeja que no arranca sola se olvida. La Store pide consentimiento para cambiar el arranque. | 1 día |
-| B8 | **Primera ejecución** | Al abrir por primera vez, el usuario no sabe que todo funciona con atajos. Una tarjeta breve con los 3 atajos clave y el ícono de bandeja reduce desinstalaciones. | 1–2 días |
+| B7 | **Iniciar con Windows (opcional, apagado por defecto)** ✅ *Hecho en el SPEC 16 (HU-37), fuera de la Store.* | Una app de bandeja que no arranca sola se olvida. La Store pide consentimiento para cambiar el arranque. | 1 día |
+| B8 | **Primera ejecución** ✅ *Hecho en el SPEC 16 (HU-38).* | Al abrir por primera vez, el usuario no sabe que todo funciona con atajos. Una tarjeta breve con los 3 atajos clave y el ícono de bandeja reduce desinstalaciones. | 1–2 días |
 | B9 | **Pasada de verificación manual completa** | Varias HU quedaron con "verificación manual pendiente" en las notas. Probar todo en Windows 11 y **Windows 10** (el README dice compatible) y en un equipo limpio. | 2–3 días |
 
 ### 3.2 Funciones "casi obligatorias" (las tienen 4 o más competidores)
