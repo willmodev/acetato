@@ -225,12 +225,14 @@
             </Popup>
 
             <!-- Tarjeta de bienvenida (HU-38): pegada bajo la barra y alineada con su borde
-                 izquierdo; si no cabe debajo, Windows la pone encima. No se cierra con clics
+                 izquierdo; si no cabe debajo, Windows la pone encima. La sigue al arrastrarla,
+                 plegarla o desplegarla (PopupFollowBehavior). No se cierra con clics
                  de afuera: solo «Entendido». Con los estilos de la barra no roba el foco ni
                  sale en las capturas. -->
             <Popup PlacementTarget="{Binding ElementName=Bar}" Placement="Bottom"
                    IsOpen="{Binding Welcome.IsOpen, Mode=OneWay}"
                    b:PopupWindowStyleBehavior.Styler="{Binding Welcome.WindowStyler}"
+                   b:PopupFollowBehavior.IsEnabled="True"
                    AllowsTransparency="True" StaysOpen="True" Focusable="False" PopupAnimation="Fade">
                 <Border Style="{StaticResource WelcomeCard}" DataContext="{Binding Welcome}">
                     <StackPanel>
