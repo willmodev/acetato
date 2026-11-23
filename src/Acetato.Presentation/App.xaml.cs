@@ -81,6 +81,7 @@ public partial class App : System.Windows.Application
         InitializeToolbar();
         WireHotkeys();
         InitializeTrayIcon();
+        RefreshStartupPath();
         ShowOverlayUnlessBackground();
         WireActivationFromSecondCopy();
         diagnostics.LogStartup(_services);
@@ -109,6 +110,17 @@ public partial class App : System.Windows.Application
         }
 
         _diagnostics.FailStartup(exception);
+    }
+
+    // Si Acetato cambió de carpeta (versión nueva en otro lugar), corrige la dirección que
+    // Windows usa para abrirlo al iniciar sesión (HU-37). Solo con el interruptor encendido.
+    private void RefreshStartupPath()
+    {
+        var startup = _services!.GetRequiredService<IStartupRegistration>();
+        if (startup.IsEnabled)
+        {
+            startup.RefreshPath();
+        }
     }
 
     // Arranque listo para dibujar (HU-24). Va al final: el coordinador ya sigue
@@ -282,6 +294,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<HotkeyCoordinator>();
         services.AddSingleton<IClipboardWriter, ClipboardWriter>();
         services.AddSingleton<SettingsAboutServices>();
+        services.AddSingleton<SettingsDrawingServices>();
         services.AddSingleton<SettingsViewModelFactory>();
         services.AddSingleton<SettingsWindowLauncher>();
 

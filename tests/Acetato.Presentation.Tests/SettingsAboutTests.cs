@@ -21,8 +21,8 @@ public sealed class SettingsAboutTests : IDisposable
         _settings = new SettingsViewModel(
             _coordinator,
             Substitute.For<IWindowDragHandler>(),
-            new DrawingSettings(),
-            Substitute.For<IDrawingPreferencesStore>(),
+            new SettingsDrawingServices(new DrawingSettings(), Substitute.For<IDrawingPreferencesStore>()),
+            Substitute.For<IStartupRegistration>(),
             TestAbout.Services(_clipboard, _reports));
 
     [Fact]

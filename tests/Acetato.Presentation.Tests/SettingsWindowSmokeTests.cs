@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Drawing;
+using Acetato.Presentation.Settings;
 using Acetato.Presentation.ViewModels;
 using Acetato.Presentation.Views;
 using FluentAssertions;
@@ -28,20 +29,23 @@ public sealed class SettingsWindowSmokeTests
     }
 
     [Fact]
-    public void Settings_window_shows_the_drawing_block_with_its_switches_and_hints()
+    public void Settings_window_shows_the_start_and_drawing_blocks_with_their_switches_and_hints()
     {
         var (texts, switches) = WpfTestHost.Run(() => WithContent(content => (
             VisualTree.Descendants<TextBlock>(content).Select(text => text.Text).ToList(),
             VisualTree.Descendants<ToggleButton>(content).Count())));
 
         texts.Should().ContainInOrder(
+            "Inicio",
+            "Abrir al iniciar Windows",
+            "Se queda escondido junto al reloj",
             "Dibujo",
             "Tintas degradadas",
             "Cada tinta pasa a un tono vecino",
             "Transformación libre",
             "Estira según el tirador. Apagada, crece parejo",
             "Siempre activos");
-        switches.Should().Be(2);
+        switches.Should().Be(3);
     }
 
     [Fact]
@@ -67,8 +71,8 @@ public sealed class SettingsWindowSmokeTests
         using var settings = new SettingsViewModel(
             coordinator,
             Substitute.For<IWindowDragHandler>(),
-            new DrawingSettings(),
-            Substitute.For<IDrawingPreferencesStore>(),
+            new SettingsDrawingServices(new DrawingSettings(), Substitute.For<IDrawingPreferencesStore>()),
+            Substitute.For<IStartupRegistration>(),
             TestAbout.Services());
         var window = new SettingsWindow();
 

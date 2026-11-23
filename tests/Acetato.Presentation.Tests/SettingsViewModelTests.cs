@@ -2,6 +2,7 @@ using Acetato.Application.Abstractions;
 using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
 using Acetato.Domain;
+using Acetato.Presentation.Settings;
 using Acetato.Presentation.ViewModels;
 using FluentAssertions;
 using NSubstitute;
@@ -28,7 +29,11 @@ public sealed class SettingsViewModelTests : IDisposable
         _coordinator = new HotkeyCoordinator(_hotkeys, Substitute.For<IOverlayController>(), _store, Substitute.For<IHotkeyNotifier>());
         _coordinator.Start();
         _settings = new SettingsViewModel(
-            _coordinator, Substitute.For<IWindowDragHandler>(), _drawing, _preferences, TestAbout.Services());
+            _coordinator,
+            Substitute.For<IWindowDragHandler>(),
+            new SettingsDrawingServices(_drawing, _preferences),
+            Substitute.For<IStartupRegistration>(),
+            TestAbout.Services());
     }
 
     private HotkeyRowViewModel Row(HotkeyAction action) =>
