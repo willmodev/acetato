@@ -5,6 +5,7 @@ using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
 using Acetato.Application.Overlay;
 using Acetato.Application.Session;
+using Acetato.Application.Startup;
 using Acetato.Domain;
 using Acetato.Infrastructure.Capture;
 using Acetato.Infrastructure.Hotkeys;
@@ -26,8 +27,9 @@ namespace Acetato.Presentation;
 
 /// <summary>
 /// Composition root de la aplicación. Construye el contenedor de DI y registra
-/// el atajo global (HU-01). La app arranca con el overlay visible y en modo
-/// dibujo (HU-24); el icono de bandeja sigue disponible.
+/// el atajo global (HU-01). Abierta a mano, la app arranca con el overlay visible y
+/// en modo dibujo (HU-24). Abierta por Windows al iniciar sesión con
+/// <c>--background</c> (HU-37), queda escondida: solo el icono de bandeja.
 /// </summary>
 public partial class App : System.Windows.Application
 {
@@ -40,6 +42,7 @@ public partial class App : System.Windows.Application
     private IGlobalHotkeyService? _hotkeys;
     private HotkeyActionRouter? _router;
     private TaskbarIcon? _trayIcon;
+    private LaunchMode _launchMode;
 
     // Orden (HU-32): registro → manejador de errores → una sola copia (HU-31) → arranque
     // de siempre → «Inicio».
@@ -47,6 +50,7 @@ public partial class App : System.Windows.Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        _launchMode = LaunchArguments.Parse(e?.Args);
 
         try
         {
@@ -76,7 +80,7 @@ public partial class App : System.Windows.Application
         InitializeToolbar();
         WireHotkeys();
         InitializeTrayIcon();
-        ShowOverlay();
+        ShowOverlayUnlessBackground();
         WireActivationFromSecondCopy();
         diagnostics.LogStartup(_services);
     }
@@ -107,9 +111,15 @@ public partial class App : System.Windows.Application
     }
 
     // Arranque listo para dibujar (HU-24). Va al final: el coordinador ya sigue
-    // el estado del overlay y registra los atajos de dibujo al mostrarse.
-    private void ShowOverlay()
+    // el estado del overlay y registra los atajos de dibujo al mostrarse. Abierta al
+    // iniciar Windows (HU-37) no muestra nada: Ctrl+Alt+D o la bandeja la muestran.
+    private void ShowOverlayUnlessBackground()
     {
+        if (_launchMode == LaunchMode.Background)
+        {
+            return;
+        }
+
         var controller = _services!.GetRequiredService<IOverlayController>();
         if (!controller.IsVisible)
         {
