@@ -229,7 +229,7 @@
                  plegarla o desplegarla (PopupFollowBehavior). No se cierra con clics
                  de afuera: solo «Entendido». Con los estilos de la barra no roba el foco ni
                  sale en las capturas. -->
-            <Popup PlacementTarget="{Binding ElementName=Bar}" Placement="Bottom"
+            <Popup PlacementTarget="{Binding ElementName=Bar}" b:PopupGapBehavior.Gap="10"
                    IsOpen="{Binding Welcome.IsOpen, Mode=OneWay}"
                    b:PopupWindowStyleBehavior.Styler="{Binding Welcome.WindowStyler}"
                    b:PopupFollowBehavior.IsEnabled="True"

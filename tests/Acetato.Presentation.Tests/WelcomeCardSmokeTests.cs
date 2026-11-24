@@ -49,6 +49,30 @@ public sealed class WelcomeCardSmokeTests
         hasStyler.Should().BeTrue();
     }
 
+    [Fact]
+    public void The_card_keeps_10_from_the_bar()
+    {
+        var (placement, gap) = WpfTestHost.Run(() =>
+        {
+            var popup = WelcomePopup(new ToolbarWindow());
+            return (popup.Placement, PopupGapBehavior.GetGap(popup));
+        });
+
+        placement.Should().Be(PlacementMode.Custom);
+        gap.Should().Be(10);
+    }
+
+    [Fact]
+    public void Below_and_above_leave_the_space_between_the_visible_edges()
+    {
+        // Barra de 50 de alto, tarjeta de 225 sin márgenes y 10 de margen arriba: WPF ubica
+        // la ventanita contando ese margen, así que el borde visible queda a 10 de la barra.
+        var placements = PopupGapBehavior.Placements(new Size(300, 225), new Size(795, 50), space: 10, inset: 10);
+
+        placements.Select(p => p.Point).Should().Equal(new Point(0, 50), new Point(0, -245));
+        placements.Select(p => p.PrimaryAxis).Should().OnlyContain(axis => axis == PopupPrimaryAxis.Horizontal);
+    }
+
     private static bool HasStylerBinding(Popup popup) =>
         System.Windows.Data.BindingOperations.GetBinding(popup, PopupWindowStyleBehavior.StylerProperty) is not null;
 

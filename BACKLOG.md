@@ -1231,7 +1231,7 @@ Escenario: Volver a verla
   Cuando pulso «Ver bienvenida» en Ajustes
   Entonces la tarjeta vuelve a salir bajo la barra.
 ```
-**Notas técnicas:** Spec en [`specs/16-bienvenida-y-abrir-al-iniciar.md`](./specs/16-bienvenida-y-abrir-al-iniciar.md). `WelcomeGuide` (Application) y sección `welcome` de `settings.json` (`JsonWelcomeStore`); sin la sección cuenta como no vista. `Popup` bajo la barra (`WelcomeCardViewModel`) que la sigue al arrastrarla, plegarla o desplegarla (`PopupFollowBehavior`) y que Recortar no captura (`PopupWindowStyleBehavior`). Si Acetato abrió escondido, la tarjeta espera a que se muestre la barra. Fuera de alcance: recorrido paso a paso y «Ver bienvenida» en la bandeja.
+**Notas técnicas:** Spec en [`specs/16-bienvenida-y-abrir-al-iniciar.md`](./specs/16-bienvenida-y-abrir-al-iniciar.md). `WelcomeGuide` (Application) y sección `welcome` de `settings.json` (`JsonWelcomeStore`); sin la sección cuenta como no vista. `Popup` bajo la barra (`WelcomeCardViewModel`) que la sigue al arrastrarla, plegarla o desplegarla (`PopupFollowBehavior`, que la reabre al pasar a un monitor con otra escala), a 10 px del borde de la barra (`PopupGapBehavior`) y que Recortar no captura (`PopupWindowStyleBehavior`). Si Acetato abrió escondido, la tarjeta espera a que se muestre la barra. Fuera de alcance: recorrido paso a paso y «Ver bienvenida» en la bandeja.
 
 ---
 
