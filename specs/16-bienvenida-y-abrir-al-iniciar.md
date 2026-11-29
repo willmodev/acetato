@@ -1,6 +1,6 @@
 # SPEC 16 — Bienvenida y abrir al iniciar Windows (HU-37, HU-38)
 
-> **Estado:** Aprobado · **Depende de:** SPEC 05 (HU-21) — atajos configurables, SPEC 08 (HU-24) — modo puntero y arranque en modo dibujo, SPEC 09 (HU-25) — plegar la barra, SPEC 13 (HU-31, HU-33) — una sola copia y «Acerca de» · **Fecha:** 2026-11-13
+> **Estado:** Implementado · **Depende de:** SPEC 05 (HU-21) — atajos configurables, SPEC 08 (HU-24) — modo puntero y arranque en modo dibujo, SPEC 09 (HU-25) — plegar la barra, SPEC 13 (HU-31, HU-33) — una sola copia y «Acerca de» · **Fecha:** 2026-11-13
 > **Objetivo:** Que quien abre Acetato por primera vez vea en una tarjeta bajo la barra cómo usarlo, y que quien quiera pueda hacer que abra escondido junto al reloj al iniciar Windows.
 
 ---
@@ -135,39 +135,39 @@ Cada paso deja la app compilando, con `dotnet build -warnaserror` y `dotnet test
 
 ### Abrir al iniciar Windows
 
-- [ ] Ajustes muestra el bloque «Inicio» arriba de «Dibujo», con «Abrir al iniciar Windows» apagado y la nota «Se queda escondido junto al reloj».
-- [ ] Con el interruptor encendido, al iniciar sesión en Windows Acetato abre y solo se ve su ícono en la bandeja.
-- [ ] Abierto escondido, `Ctrl+Alt+D` lo muestra en modo dibujo.
-- [ ] Abierto escondido, «Activar dibujo» en la bandeja lo muestra en modo dibujo.
-- [ ] Abierto escondido, abrirlo desde el menú Inicio lo muestra y queda una sola copia en el Administrador de tareas.
-- [ ] Abierto a mano, arranca visible en modo dibujo, como antes.
-- [ ] Con el interruptor apagado, al iniciar sesión Acetato no abre.
-- [ ] Después de desactivarlo en el Administrador de tareas › Aplicaciones de arranque, Ajustes lo muestra apagado.
-- [ ] Encenderlo otra vez en Ajustes lo deja «Habilitado» en el Administrador de tareas.
-- [ ] Si Windows no acepta el cambio, el interruptor vuelve a su posición y la nota dice «No se pudo cambiar».
-- [ ] Si Acetato se abre desde otra carpeta con el interruptor encendido, el siguiente inicio de sesión abre el de la carpeta nueva.
+- [x] Ajustes muestra el bloque «Inicio» arriba de «Dibujo», con «Abrir al iniciar Windows» apagado y la nota «Se queda escondido junto al reloj».
+- [x] Con el interruptor encendido, al iniciar sesión en Windows Acetato abre y solo se ve su ícono en la bandeja.
+- [x] Abierto escondido, `Ctrl+Alt+D` lo muestra en modo dibujo.
+- [x] Abierto escondido, «Activar dibujo» en la bandeja lo muestra en modo dibujo.
+- [x] Abierto escondido, abrirlo desde el menú Inicio lo muestra y queda una sola copia en el Administrador de tareas.
+- [x] Abierto a mano, arranca visible en modo dibujo, como antes.
+- [x] Con el interruptor apagado, al iniciar sesión Acetato no abre.
+- [x] Después de desactivarlo en el Administrador de tareas › Aplicaciones de arranque, Ajustes lo muestra apagado.
+- [x] Encenderlo otra vez en Ajustes lo deja «Habilitado» en el Administrador de tareas.
+- [x] Si Windows no acepta el cambio, el interruptor vuelve a su posición y la nota dice «No se pudo cambiar».
+- [x] Si Acetato se abre desde otra carpeta con el interruptor encendido, el siguiente inicio de sesión abre el de la carpeta nueva.
 
 ### Bienvenida
 
-- [ ] La primera vez que se ve la barra aparece la tarjeta debajo, con el título, las tres filas, las dos notas y «Entendido».
-- [ ] Si se cambia en Ajustes el atajo de «Plegar barra», la tarjeta abierta muestra el nuevo sin cerrarla.
-- [ ] Una acción sin atajo aparece como «Sin atajo».
-- [ ] Con la barra pegada abajo de la pantalla, la tarjeta sale encima de la barra.
-- [ ] Con la tarjeta abierta se puede dibujar y usar los botones de la barra.
-- [ ] Al arrastrar la barra, la tarjeta la sigue; al plegarla o desplegarla, la tarjeta queda pegada debajo.
-- [ ] `Esc` sale del modo dibujo y la tarjeta sigue visible.
-- [ ] `Ctrl+Alt+D` esconde la tarjeta con la barra, y al pulsarlo otra vez vuelven las dos.
-- [ ] Después de «Entendido», al reiniciar Acetato la tarjeta no sale.
-- [ ] Si se cierra Acetato sin pulsar «Entendido», al reabrirlo la tarjeta sale.
-- [ ] Con un `settings.json` anterior a esta versión, la tarjeta sale una vez.
-- [ ] «Ver bienvenida» en Ajustes › «Acerca de» abre la tarjeta aunque ya se haya visto.
-- [ ] Recortar no captura la tarjeta.
+- [x] La primera vez que se ve la barra aparece la tarjeta debajo, con el título, las tres filas, las dos notas y «Entendido».
+- [x] Si se cambia en Ajustes el atajo de «Plegar barra», la tarjeta abierta muestra el nuevo sin cerrarla.
+- [x] Una acción sin atajo aparece como «Sin atajo».
+- [x] Con la barra pegada abajo de la pantalla, la tarjeta sale encima de la barra.
+- [x] Con la tarjeta abierta se puede dibujar y usar los botones de la barra.
+- [x] Al arrastrar la barra, la tarjeta la sigue; al plegarla o desplegarla, la tarjeta queda pegada debajo.
+- [x] `Esc` sale del modo dibujo y la tarjeta sigue visible.
+- [x] `Ctrl+Alt+D` esconde la tarjeta con la barra, y al pulsarlo otra vez vuelven las dos.
+- [x] Después de «Entendido», al reiniciar Acetato la tarjeta no sale.
+- [x] Si se cierra Acetato sin pulsar «Entendido», al reabrirlo la tarjeta sale.
+- [x] Con un `settings.json` anterior a esta versión, la tarjeta sale una vez.
+- [x] «Ver bienvenida» en Ajustes › «Acerca de» abre la tarjeta aunque ya se haya visto.
+- [x] Recortar no captura la tarjeta.
 
 ### General
 
-- [ ] `dotnet build -warnaserror` y `dotnet test` en verde.
-- [ ] Ningún test toca la lista de arranque real del equipo.
-- [ ] El artefacto «Acetato» y la copia del proyecto describen la tarjeta, el bloque «Inicio» y «Ver bienvenida», y se actualizaron antes del código.
+- [x] `dotnet build -warnaserror` y `dotnet test` en verde.
+- [x] Ningún test toca la lista de arranque real del equipo.
+- [x] El artefacto «Acetato» y la copia del proyecto describen la tarjeta, el bloque «Inicio» y «Ver bienvenida», y se actualizaron antes del código.
 
 ---
 
