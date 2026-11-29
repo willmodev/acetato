@@ -9,6 +9,7 @@
                 <ResourceDictionary Source="Resources/Icons.xaml" />
                 <ResourceDictionary Source="Resources/ToolbarStyles.xaml" />
                 <ResourceDictionary Source="Resources/SettingsStyles.xaml" />
+                <ResourceDictionary Source="Resources/WelcomeStyles.xaml" />
                 <ResourceDictionary Source="Resources/TrayIcon.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

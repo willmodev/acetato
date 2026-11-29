@@ -46,9 +46,14 @@ internal static class ToolbarHost
         var launcher = new SettingsWindowLauncher(
             controller,
             new SettingsViewModelFactory(
-                coordinator, dragHandler, settings, Substitute.For<IDrawingPreferencesStore>(), TestAbout.Services()));
+                coordinator,
+                dragHandler,
+                new SettingsDrawingServices(settings, Substitute.For<IDrawingPreferencesStore>()),
+                Substitute.For<IStartupRegistration>(),
+                TestAbout.Services()));
         var chrome = new ToolbarChrome(dragHandler, launcher, shortcuts, layout, whiteboard);
-        using var viewModel = new ToolbarViewModel(broadcaster, settings, controller, chrome);
+        using var welcome = TestWelcome.Card(controller, shortcuts);
+        using var viewModel = new ToolbarViewModel(broadcaster, settings, controller, chrome, welcome);
         return work(new ToolbarContext(settings, controller, layout, viewModel, whiteboard, canvas));
     }
 }

@@ -1163,6 +1163,76 @@ Escenario: Texto vacío
 ```
 **Notas técnicas:** Spec en [`specs/15-degradado-en-texto.md`](./specs/15-degradado-en-texto.md). `DiagonalGradientBrush` (compartido con el cursor de tinta) y `TextAnnotationBehavior`. Fuera de alcance: degradado en el láser, por letra y elegir el par aparte.
 
+#### HU-37 — Abrir al iniciar Windows
+- **Épica:** EP-03 · **Prioridad:** Should · **Estimación:** 3
+- **Narrativa:**
+  Como presentador, quiero que Acetato quede abierto y escondido desde que prendo el equipo, para usar sus atajos sin abrirlo antes.
+
+**Criterios de aceptación**
+```
+Escenario: Apagado de entrada
+  Dado que nunca toqué la opción
+  Cuando abro Ajustes
+  Entonces «Abrir al iniciar Windows» está apagado.
+
+Escenario: Abrir escondido
+  Dado que encendí «Abrir al iniciar Windows»
+  Cuando inicio sesión en Windows
+  Entonces Acetato abre solo con el ícono junto al reloj
+  Y Ctrl+Alt+D lo muestra en modo dibujo.
+
+Escenario: Desactivado desde Windows
+  Dado que lo desactivé en el Administrador de tareas
+  Cuando abro Ajustes
+  Entonces la opción aparece apagada
+  Y encenderla otra vez la deja habilitada en el Administrador de tareas.
+
+Escenario: Abrirlo a mano estando escondido
+  Dado que Acetato abrió escondido al iniciar sesión
+  Cuando lo abro desde el menú Inicio
+  Entonces se muestra en modo dibujo
+  Y queda una sola copia abierta.
+
+Escenario: Windows no acepta el cambio
+  Dado que una política de la empresa bloquea la lista de arranque
+  Cuando enciendo la opción
+  Entonces el interruptor vuelve a su posición
+  Y la pista dice «No se pudo cambiar».
+```
+**Notas técnicas:** Spec en [`specs/16-bienvenida-y-abrir-al-iniciar.md`](./specs/16-bienvenida-y-abrir-al-iniciar.md). Valor `Acetato` en `HKCU\…\CurrentVersion\Run` = `"<carpeta>\Acetato.exe" --background` (`RegistryStartupRegistration`); la marca del Administrador de tareas se lee en `…\Explorer\StartupApproved\Run` y se borra al encender. El estado lo guarda Windows, no `settings.json`. Con `--background` (`LaunchArguments`) no se muestran la capa ni la barra. Si Acetato cambió de carpeta, al arrancar se corrige la dirección. Bloque «Inicio» en Ajustes (`StartupOptionViewModel`). Fuera de alcance: el mecanismo de la Store (MSIX).
+
+#### HU-38 — Bienvenida
+- **Épica:** EP-03 · **Prioridad:** Should · **Estimación:** 3
+- **Narrativa:**
+  Como usuario nuevo, quiero ver al abrir Acetato por primera vez los atajos clave y dónde queda la app, para no quedarme atrapado en el modo dibujo.
+
+**Criterios de aceptación**
+```
+Escenario: Primera vez
+  Dado que nunca pulsé «Entendido», aunque ya usara Acetato
+  Cuando aparece la barra
+  Entonces debajo sale una tarjeta con Mostrar u ocultar, Volver a usar la pantalla y Plegar la barra, con mis atajos vigentes
+  Y dice que Acetato sigue junto al reloj y que los atajos se cambian en Ajustes.
+
+Escenario: Se usa con la tarjeta abierta
+  Dado que la tarjeta está abierta
+  Cuando dibujo, uso la barra, la arrastro o pulso Esc
+  Entonces la tarjeta sigue ahí, pegada a la barra
+  Y Ctrl+Alt+D la esconde y la vuelve a mostrar con la barra.
+
+Escenario: Entendido
+  Dado que la tarjeta está abierta
+  Cuando pulso «Entendido» y reinicio Acetato
+  Entonces la tarjeta ya no sale
+  Y si cierro Acetato sin pulsarlo, vuelve a salir.
+
+Escenario: Volver a verla
+  Dado que ya cerré la tarjeta
+  Cuando pulso «Ver bienvenida» en Ajustes
+  Entonces la tarjeta vuelve a salir bajo la barra.
+```
+**Notas técnicas:** Spec en [`specs/16-bienvenida-y-abrir-al-iniciar.md`](./specs/16-bienvenida-y-abrir-al-iniciar.md). `WelcomeGuide` (Application) y sección `welcome` de `settings.json` (`JsonWelcomeStore`); sin la sección cuenta como no vista. `Popup` bajo la barra (`WelcomeCardViewModel`) que la sigue al arrastrarla, plegarla o desplegarla (`PopupFollowBehavior`, que la reabre al pasar a un monitor con otra escala), a 10 px del borde de la barra (`PopupGapBehavior`) y que Recortar no captura (`PopupWindowStyleBehavior`). Si Acetato abrió escondido, la tarjeta espera a que se muestre la barra. Fuera de alcance: recorrido paso a paso y «Ver bienvenida» en la bandeja.
+
 ---
 
 ## Definition of Done (global)

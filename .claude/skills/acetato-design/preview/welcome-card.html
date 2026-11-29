@@ -1,0 +1,58 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="preview.css">
+<link rel="stylesheet" href="toolbar.css">
+<style>
+  .stage { justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: var(--s-6); }
+  .case { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .case-label { font-size: 11px; color: var(--fg-1); background: var(--chrome-glass-strong); padding: 2px var(--s-2); border-radius: var(--r-tight); }
+  /* Tarjeta de bienvenida (HU-38): la superficie de los popovers, pegada bajo la barra. */
+  .welcome { width: 300px; max-width: 100%; padding: var(--s-4); color: var(--fg-1);
+             background: var(--chrome-glass-strong); border: 1px solid var(--stroke-1);
+             border-radius: var(--r-popover); box-shadow: var(--shadow-pop); }
+  .welcome-title { font-size: 12px; font-weight: 600; margin-bottom: var(--s-2); }
+  .welcome-rows { display: grid; grid-template-columns: 84px 1fr; align-items: center; column-gap: var(--s-2); }
+  .welcome-rows > .kbd { justify-self: start; }
+  .welcome-rows > span:not(.kbd) { min-height: 28px; display: flex; align-items: center; font-size: 12px; }
+  .welcome-note { margin: var(--s-2) 0 0; font-size: 11px; line-height: 1.4; color: var(--fg-2); }
+  .welcome-foot { display: flex; justify-content: flex-end; margin-top: var(--s-3); }
+  .welcome-ok { padding: 5px var(--s-3); background: var(--hover); color: var(--fg-1); font-size: 12px; font-weight: 500; border-radius: var(--r-swatch); }
+</style>
+</head>
+<body>
+<div class="stage backdrop-split">
+  <div class="case">
+    <div class="welcome" role="dialog" aria-label="Bienvenida">
+      <div class="welcome-title">Te damos la bienvenida a Acetato</div>
+      <div class="welcome-rows">
+        <span class="kbd">Ctrl+Alt+D</span><span>Mostrar u ocultar</span>
+        <span class="kbd">Esc</span><span>Volver a usar la pantalla</span>
+        <span class="kbd">Ctrl+Alt+H</span><span>Plegar la barra</span>
+      </div>
+      <p class="welcome-note">Acetato sigue abierto junto al reloj, aunque no se vea.</p>
+      <p class="welcome-note">Puedes cambiar los atajos en Ajustes.</p>
+      <div class="welcome-foot"><span class="welcome-ok">Entendido</span></div>
+    </div>
+    <span class="case-label">Atajos predeterminados</span>
+  </div>
+  <div class="case">
+    <div class="welcome" role="dialog" aria-label="Bienvenida">
+      <div class="welcome-title">Te damos la bienvenida a Acetato</div>
+      <div class="welcome-rows">
+        <span class="kbd">Ctrl+Alt+D</span><span>Mostrar u ocultar</span>
+        <span class="kbd">Esc</span><span>Volver a usar la pantalla</span>
+        <span class="kbd">Sin atajo</span><span>Plegar la barra</span>
+      </div>
+      <p class="welcome-note">Acetato sigue abierto junto al reloj, aunque no se vea.</p>
+      <p class="welcome-note">Puedes cambiar los atajos en Ajustes.</p>
+      <div class="welcome-foot"><span class="welcome-ok">Entendido</span></div>
+    </div>
+    <span class="case-label">Plegar la barra sin atajo</span>
+  </div>
+</div>
+</body>
+</html>

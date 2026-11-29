@@ -9,7 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace Acetato.Presentation.ViewModels;
 
 /// <summary>
-/// ViewModel de la ventana Ajustes (HU-21): el bloque «Dibujo» (HU-27), los atajos,
+/// ViewModel de la ventana Ajustes (HU-21): los bloques «Inicio» (HU-37) y «Dibujo» (HU-27), los atajos,
 /// en dos bloques: «Siempre activos» y «Solo al dibujar», y «Acerca de» (HU-33). Solo una
 /// fila captura a la vez (<see cref="CapturingRow"/>, que recibe las teclas). Escucha
 /// al coordinador para refrescar las filas; se desecha al cerrar la ventana para
@@ -47,15 +47,17 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public SettingsViewModel(
         HotkeyCoordinator coordinator,
         IWindowDragHandler dragHandler,
-        IDrawingSettings drawing,
-        IDrawingPreferencesStore preferences,
+        SettingsDrawingServices drawing,
+        IStartupRegistration startup,
         SettingsAboutServices about)
     {
+        ArgumentNullException.ThrowIfNull(drawing);
         ArgumentNullException.ThrowIfNull(about);
         _coordinator = coordinator;
-        _drawing = drawing;
-        _preferences = preferences;
+        _drawing = drawing.Settings;
+        _preferences = drawing.Preferences;
         _about = about;
+        Startup = new StartupOptionViewModel(startup);
         DragHandler = dragHandler;
         _rows = [.. HotkeyCatalog.All.Select(definition => new HotkeyRowViewModel(definition.Action, coordinator))];
         AlwaysRows = RowsOf(HotkeyScope.Always);
@@ -72,6 +74,9 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     /// <summary>Inicia el arrastre nativo de la ventana desde el título.</summary>
     public IWindowDragHandler DragHandler { get; }
+
+    /// <summary>Bloque «Inicio»: abrir al iniciar Windows (HU-37).</summary>
+    public StartupOptionViewModel Startup { get; }
 
     /// <summary>
     /// Tintas degradadas (HU-27): se aplica al momento al estado de dibujo y se guarda.
@@ -170,6 +175,13 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
         var result = await _about.Reports.CreateAsync(cancellationToken).ConfigureAwait(true);
         ReportStatus = result.Succeeded ? ReportSaved : ReportFailed;
     }
+
+    /// <summary>
+    /// «Ver bienvenida» (HU-38): abre la tarjeta bajo la barra aunque ya se haya visto. Si
+    /// la barra está escondida, sale con ella al mostrarla.
+    /// </summary>
+    [RelayCommand]
+    private void ShowWelcome() => _about.Welcome.Show();
 
     // Guarda el bloque Dibujo entero: cada opción conserva la otra.
     private void SavePreferences() =>

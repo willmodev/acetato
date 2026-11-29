@@ -1,0 +1,80 @@
+<!--
+  Tarjeta de bienvenida (HU-38): la superficie de los popovers pegada bajo la barra, con
+  el título, tres filas de atajo, dos notas y «Entendido». Solo tokens vía StaticResource.
+  Sin acento: la tarjeta no marca nada elegido.
+  Depende de Tokens.xaml y ToolbarStyles.xaml (merged antes en App.xaml).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:Acetato.Presentation.ViewModels">
+
+    <!-- Superficie: la de los popovers, 300 de ancho. El margen de abajo deja el mismo
+         espacio cuando la tarjeta sale encima de la barra. -->
+    <Style x:Key="WelcomeCard" TargetType="Border" BasedOn="{StaticResource PopoverSurface}">
+        <Setter Property="Width" Value="300" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Margin" Value="0,10,0,10" />
+        <Setter Property="TextElement.FontFamily" Value="{StaticResource Font.Ui}" />
+    </Style>
+
+    <Style x:Key="WelcomeTitle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Fg.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Text.Tooltip}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+
+    <!-- Nota de la tarjeta: se lee, así que va en Fg.Resting y no en Fg.Disabled. -->
+    <Style x:Key="WelcomeNote" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Fg.Resting}" />
+        <Setter Property="FontSize" Value="{StaticResource Text.Label}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+
+    <!-- Fila: la tecla, como en los tooltips de la barra, y lo que hace. -->
+    <DataTemplate x:Key="WelcomeRowTemplate" DataType="{x:Type vm:WelcomeShortcutRow}">
+        <Grid MinHeight="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="84" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border HorizontalAlignment="Left" VerticalAlignment="Center" Padding="5,1"
+                    Background="{StaticResource Fill.Hover}"
+                    BorderBrush="{StaticResource Stroke.Divider}" BorderThickness="1" CornerRadius="5">
+                <TextBlock Text="{Binding Key}"
+                           FontFamily="{StaticResource Font.Mono}" FontSize="{StaticResource Text.Kbd}"
+                           Foreground="{StaticResource Fg.Resting}" />
+            </Border>
+            <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding Label}"
+                       FontSize="{StaticResource Text.Tooltip}" Foreground="{StaticResource Fg.Primary}" />
+        </Grid>
+    </DataTemplate>
+
+    <!-- «Entendido»: texto sobre Fill.Hover; al pasar el mouse, Fill.Press. -->
+    <Style x:Key="WelcomeButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Fg.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Text.Tooltip}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Margin" Value="0,12,0,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bg" Padding="12,5" Background="{StaticResource Fill.Hover}"
+                            CornerRadius="{StaticResource Radius.Swatch}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource Fill.Press}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -59,17 +59,20 @@ with its XAML key.
 ## CONTENT FUNDAMENTALS
 
 There is almost no copy in Acetato — that is the point. Text appears only in
-**tooltips and the Settings window.** Rules:
+**tooltips, the Settings window and the welcome card.** Rules:
 
 - **Language: Spanish (es-ES).** Toolbar labels, in bar order: *Mover barra,
   Ocultar barra (Mostrar barra when collapsed), Puntero, Mover, Lápiz, Resaltador, Láser, Borrador, Línea, Flecha, Rectángulo, Elipse,
   Texto, Color, Grosor, Deshacer, Limpiar todo, Recortar, Pizarra, Ajustes, Cerrar.*
 - **Voice: none.** The product does not "speak". No first or second person, no
   marketing voice, no encouragement. Labels *name* a thing; they never narrate.
+  The one exception is the welcome card (HU-38), which speaks once:
+  *Te damos la bienvenida a Acetato* (it does not assume the reader's gender)
+  and *Puedes cambiar los atajos en Ajustes*. Still no encouragement or marketing.
 - **One or two words, max.** A tooltip is a noun (*Lápiz*) or a short verb
   phrase (*Limpiar todo*). Never a sentence inside the toolbar.
 - **Casing: Sentence case** (*Limpiar todo*, not *Limpiar Todo*). Settings block
-  headings too (*Dibujo*, *Siempre activos*, *Solo al dibujar*, *Acerca de*).
+  headings too (*Inicio*, *Dibujo*, *Siempre activos*, *Solo al dibujar*, *Acerca de*).
 - **Settings hints** (one line under an option, `--fg-3`, 11px) may be a short
   phrase with no final period: *Cada tinta pasa a un tono vecino*. Only in
   Settings, never in the toolbar.
@@ -84,9 +87,10 @@ There is almost no copy in Acetato — that is the point. Text appears only in
   otra aplicación*, *Tecla no admitida*, *Usa Ctrl, Alt o Win*, *Mayús necesita
   otro modificador*, *Reservado por Windows*, *No disponible*, *Sin atajo*,
   *Pulsa la combinación…*
-- **Two full sentences, and only two:** the error notice and the closing
-  message (see *Errors and About* below). They are the only exceptions to "one
-  or two words", because the user has to understand what happened.
+- **Full sentences in three places only:** the error notice, the closing
+  message (see *Errors and About* below) and the welcome card (see *Welcome and
+  start with Windows*). They are the only exceptions to "one or two words",
+  because the user has to understand what happened or how to start.
 - **Vibe:** calm, instrumental, invisible. When in doubt, remove the word.
 
 Examples (good): `Flecha`, `Grosor`, `Limpiar todo`, `Restaurar todo`.
@@ -197,7 +201,8 @@ an eye button that collapses the bar:
   the user already gave `Ctrl+Alt+H` to another action, that one keeps it.
 - Remembered between sessions (HU-29): if it was collapsed, it starts collapsed.
 - No animation beyond the instant resize.
-Popovers open directly below their trigger; tooltips too. Settings is the only
+Popovers open directly below their trigger; tooltips too. The welcome card sits
+right below the bar (above it if it does not fit) and follows it. Settings is the only
 other window (480 × 600, own draggable title, *Cerrar* button, *Restaurar todo*
 footer with inline confirmation — never a system dialog). *Restaurar todo*
 resets shortcuts only, not the *Dibujo* options.
@@ -210,7 +215,42 @@ button *Copiar versión* on the right (copies `0.9.0`). Below it, the text butto
 being built the button is disabled (`--fg-3`, no hover, no hand cursor). When it
 ends the hint reads *Reporte guardado en el escritorio* and Explorer opens with
 the file selected; if it fails, *No se pudo crear el reporte*, still `--fg-3`
-(it is not a shortcut error, so no `--danger`). No new colors, no accent.
+(it is not a shortcut error, so no `--danger`). Below *Reportar problema*, the
+text button *Ver bienvenida* (HU-38), aligned the same way and with no hint:
+it opens the welcome card below the bar again, even if it was already seen.
+No new colors, no accent.
+
+**Welcome and start with Windows (HU-37, HU-38).** See
+[`preview/welcome-card.html`](./preview/welcome-card.html) and
+[`preview/settings-panel.html`](./preview/settings-panel.html).
+
+- **Welcome card.** The first time the bar is seen, a card appears 10px below
+  it, left-aligned with the bar (10px above it if the bar sits at the bottom of
+  the screen). Same surface as the popovers: `--chrome-glass-strong`,
+  `--stroke-1` border, `--r-popover`, `--shadow-pop`; 300px wide, `--s-4`
+  padding. Content, in order: the title *Te damos la bienvenida a Acetato*
+  (12px 600, `--fg-1`); three 28px rows with a key cap (the tooltip `.kbd`, in an
+  84px column) and what it does (12px, `--fg-1`): `Ctrl+Alt+D` *Mostrar u
+  ocultar*, `Esc` *Volver a usar la pantalla*, `Ctrl+Alt+H` *Plegar la barra*;
+  two notes (11px, `--fg-2`): *Acetato sigue abierto junto al reloj, aunque no se
+  vea.* and *Puedes cambiar los atajos en Ajustes.*; and the button *Entendido*
+  on the right (12px 500, `--fg-1` on `--hover`, `--r-swatch`; hover `--press`).
+  No accent: nothing is being chosen.
+- The keys are the **current** shortcuts: change one in Settings and the open
+  card shows it; an action without a shortcut shows *Sin atajo*.
+- **Only *Entendido* closes it** and marks it as seen. Clicks outside do not
+  close it: the user can draw and use the bar with it open. It follows the bar
+  when dragged, collapsed or expanded, and hides and returns with the bar
+  (`Ctrl+Alt+D`). `Esc` only leaves drawing mode. Closing Acetato before
+  *Entendido* shows it again next time; existing users see it once too.
+  Excluded from captures, like the bar.
+- **Start with Windows.** A new **Inicio** block, first in Settings, with the
+  switch *Abrir al iniciar Windows* and its hint *Se queda escondido junto al
+  reloj*. Off by default. On, Acetato opens at sign-in with no bar and no layer,
+  only the tray icon; `Ctrl+Alt+D` or *Activar dibujo* shows it, and the welcome
+  card waits for that. Windows keeps the state: turned off in Task Manager, the
+  switch shows off. If Windows refuses the change, the switch goes back and the
+  hint reads *No se pudo cambiar* (`--fg-3`, not `--danger`).
 
 **Errors and About (HU-32).** Acetato logs every error locally and asks nothing
 of the user while it can stay open.
@@ -229,7 +269,7 @@ of the user while it can stay open.
   what is on screen.
 
 **Settings switch** (`SettingsSwitch`, HU-27). For on/off options in the
-*Dibujo* block: a 32 × 18 pill (`--switch-w/h`; in the app `Size.Switch.*` and
+*Inicio* and *Dibujo* blocks: a 32 × 18 pill (`--switch-w/h`; in the app `Size.Switch.*` and
 `Radius.Switch`, half its height) with a 12px knob, right-aligned on
 its row. Off: `--chrome-solid-2` track, `--stroke-1` border, `--fg-2` knob on
 the left (hover: `--highlight` border). On: `--accent-fill` track,

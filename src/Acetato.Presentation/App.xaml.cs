@@ -5,6 +5,8 @@ using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
 using Acetato.Application.Overlay;
 using Acetato.Application.Session;
+using Acetato.Application.Startup;
+using Acetato.Application.Welcome;
 using Acetato.Domain;
 using Acetato.Infrastructure.Capture;
 using Acetato.Infrastructure.Hotkeys;
@@ -12,6 +14,7 @@ using Acetato.Infrastructure.Input;
 using Acetato.Infrastructure.Monitors;
 using Acetato.Infrastructure.Overlay;
 using Acetato.Infrastructure.Settings;
+using Acetato.Infrastructure.Startup;
 using Acetato.Presentation.Diagnostics;
 using Acetato.Presentation.Lifetime;
 using Acetato.Presentation.Overlay;
@@ -26,8 +29,9 @@ namespace Acetato.Presentation;
 
 /// <summary>
 /// Composition root de la aplicación. Construye el contenedor de DI y registra
-/// el atajo global (HU-01). La app arranca con el overlay visible y en modo
-/// dibujo (HU-24); el icono de bandeja sigue disponible.
+/// el atajo global (HU-01). Abierta a mano, la app arranca con el overlay visible y
+/// en modo dibujo (HU-24). Abierta por Windows al iniciar sesión con
+/// <c>--background</c> (HU-37), queda escondida: solo el icono de bandeja.
 /// </summary>
 public partial class App : System.Windows.Application
 {
@@ -40,6 +44,7 @@ public partial class App : System.Windows.Application
     private IGlobalHotkeyService? _hotkeys;
     private HotkeyActionRouter? _router;
     private TaskbarIcon? _trayIcon;
+    private LaunchMode _launchMode;
 
     // Orden (HU-32): registro → manejador de errores → una sola copia (HU-31) → arranque
     // de siempre → «Inicio».
@@ -47,6 +52,7 @@ public partial class App : System.Windows.Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        _launchMode = LaunchArguments.Parse(e?.Args);
 
         try
         {
@@ -76,7 +82,8 @@ public partial class App : System.Windows.Application
         InitializeToolbar();
         WireHotkeys();
         InitializeTrayIcon();
-        ShowOverlay();
+        RefreshStartupPath();
+        ShowOverlayUnlessBackground();
         WireActivationFromSecondCopy();
         diagnostics.LogStartup(_services);
     }
@@ -106,10 +113,27 @@ public partial class App : System.Windows.Application
         _diagnostics.FailStartup(exception);
     }
 
-    // Arranque listo para dibujar (HU-24). Va al final: el coordinador ya sigue
-    // el estado del overlay y registra los atajos de dibujo al mostrarse.
-    private void ShowOverlay()
+    // Si Acetato cambió de carpeta (versión nueva en otro lugar), corrige la dirección que
+    // Windows usa para abrirlo al iniciar sesión (HU-37). Solo con el interruptor encendido.
+    private void RefreshStartupPath()
     {
+        var startup = _services!.GetRequiredService<IStartupRegistration>();
+        if (startup.IsEnabled)
+        {
+            startup.RefreshPath();
+        }
+    }
+
+    // Arranque listo para dibujar (HU-24). Va al final: el coordinador ya sigue
+    // el estado del overlay y registra los atajos de dibujo al mostrarse. Abierta al
+    // iniciar Windows (HU-37) no muestra nada: Ctrl+Alt+D o la bandeja la muestran.
+    private void ShowOverlayUnlessBackground()
+    {
+        if (_launchMode == LaunchMode.Background)
+        {
+            return;
+        }
+
         var controller = _services!.GetRequiredService<IOverlayController>();
         if (!controller.IsVisible)
         {
@@ -244,11 +268,13 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IHotkeySettingsStore>(sp => new JsonHotkeySettingsStore(Logger<JsonHotkeySettingsStore>(sp)));
         services.AddSingleton<IDrawingPreferencesStore>(sp => new JsonDrawingPreferencesStore(Logger<JsonDrawingPreferencesStore>(sp)));
         services.AddSingleton<ILastSessionStore>(sp => new JsonLastSessionStore(Logger<JsonLastSessionStore>(sp)));
+        services.AddSingleton<IWelcomeStore>(sp => new JsonWelcomeStore(Logger<JsonWelcomeStore>(sp)));
         services.AddSingleton<IToolbarWindowPlacer, Win32ToolbarWindowPlacer>();
         services.AddSingleton<IHotkeyNotifier, ToastHotkeyNotifier>();
         services.AddSingleton<IMonitorService, Win32MonitorService>();
         services.AddSingleton<ICursorPositionProvider, Win32CursorPositionProvider>();
         services.AddSingleton<IModifierKeyState, Win32ModifierKeyState>();
+        services.AddSingleton<IStartupRegistration>(sp => RegistryStartupRegistration.ForCurrentUser(Logger<RegistryStartupRegistration>(sp)));
     }
 
     private static ILogger<T> Logger<T>(IServiceProvider services) => services.GetRequiredService<ILogger<T>>();
@@ -270,6 +296,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<HotkeyCoordinator>();
         services.AddSingleton<IClipboardWriter, ClipboardWriter>();
         services.AddSingleton<SettingsAboutServices>();
+        services.AddSingleton<SettingsDrawingServices>();
         services.AddSingleton<SettingsViewModelFactory>();
         services.AddSingleton<SettingsWindowLauncher>();
 
@@ -281,6 +308,8 @@ public partial class App : System.Windows.Application
         services.AddSingleton<SessionMemory>();
         services.AddSingleton<ToolbarShortcuts>();
         services.AddSingleton<ToolbarChrome>();
+        services.AddSingleton<WelcomeGuide>();
+        services.AddSingleton<WelcomeCardViewModel>();
         services.AddSingleton<ToolbarViewModel>();
         services.AddSingleton<ToolbarWindow>();
         services.AddSingleton<IToolbarSurface, ToolbarWindowSurface>();

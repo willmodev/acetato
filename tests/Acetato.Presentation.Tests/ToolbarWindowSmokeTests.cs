@@ -64,8 +64,13 @@ public sealed class ToolbarWindowSmokeTests
         var chrome = new ToolbarChrome(dragHandler, new SettingsWindowLauncher(
             controller,
             new SettingsViewModelFactory(
-                coordinator, dragHandler, settings, Substitute.For<IDrawingPreferencesStore>(), TestAbout.Services())), shortcuts, new ToolbarLayout(), whiteboard);
-        using var viewModel = new ToolbarViewModel(broadcaster, settings, controller, chrome);
+                coordinator,
+                dragHandler,
+                new SettingsDrawingServices(settings, Substitute.For<IDrawingPreferencesStore>()),
+                Substitute.For<IStartupRegistration>(),
+                TestAbout.Services())), shortcuts, new ToolbarLayout(), whiteboard);
+        using var welcome = TestWelcome.Card(controller, shortcuts);
+        using var viewModel = new ToolbarViewModel(broadcaster, settings, controller, chrome, welcome);
         var window = new ToolbarWindow();
         var content = (FrameworkElement)window.Content;
         window.Content = null;
