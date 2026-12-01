@@ -81,7 +81,9 @@ public partial class App : System.Windows.Application
     {
         _services = BuildServiceProvider(diagnostics);
         // El idioma primero (HU-39): antes de cualquier pantalla, atajo o aviso de Windows.
-        Translations.Current.Attach(_services.GetRequiredService<TextCatalog>());
+        var texts = _services.GetRequiredService<TextCatalog>();
+        Translations.Current.Attach(texts);
+        diagnostics.UseTexts(texts);
         // Como se cerró (HU-29): antes de la barra y de los atajos, que siguen la herramienta.
         _services.GetRequiredService<SessionMemory>().Start();
         InitializeToolbar();

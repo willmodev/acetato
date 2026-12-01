@@ -349,4 +349,29 @@
   <data name="Key.PageDown" xml:space="preserve">
     <value>PgDn</value>
   </data>
+
+  <!-- Avisos de Windows y mensaje de cierre -->
+  <data name="Error.RecoveredTitle" xml:space="preserve">
+    <value>Something went wrong, but Acetato is still open</value>
+  </data>
+  <data name="Error.RecoveredHint" xml:space="preserve">
+    <value>If it happens again, use Settings › Report a problem</value>
+  </data>
+  <data name="Error.Fatal" xml:space="preserve">
+    <value>Acetato ran into a problem and will close. A log was saved.</value>
+  </data>
+  <data name="Hotkey.ToastOneUnavailable" xml:space="preserve">
+    <value>1 shortcut is not available</value>
+  </data>
+  <data name="Hotkey.ToastManyUnavailable" xml:space="preserve">
+    <value>{0} shortcuts are not available</value>
+  </data>
+  <data name="Hotkey.ToastSettingsReset" xml:space="preserve">
+    <value>Damaged settings: using the default shortcuts</value>
+  </data>
+
+  <!-- Nombre del reporte para soporte (su contenido sigue en español) -->
+  <data name="Report.FilePrefix" xml:space="preserve">
+    <value>Acetato-report</value>
+  </data>
 </root>

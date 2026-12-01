@@ -349,4 +349,29 @@
   <data name="Key.PageDown" xml:space="preserve">
     <value>AvPág</value>
   </data>
+
+  <!-- Avisos de Windows y mensaje de cierre -->
+  <data name="Error.RecoveredTitle" xml:space="preserve">
+    <value>Algo falló, pero Acetato sigue abierto</value>
+  </data>
+  <data name="Error.RecoveredHint" xml:space="preserve">
+    <value>Si se repite, usa Ajustes › Reportar problema</value>
+  </data>
+  <data name="Error.Fatal" xml:space="preserve">
+    <value>Acetato tuvo un problema y se va a cerrar. Se guardó un registro.</value>
+  </data>
+  <data name="Hotkey.ToastOneUnavailable" xml:space="preserve">
+    <value>1 atajo no está disponible</value>
+  </data>
+  <data name="Hotkey.ToastManyUnavailable" xml:space="preserve">
+    <value>{0} atajos no están disponibles</value>
+  </data>
+  <data name="Hotkey.ToastSettingsReset" xml:space="preserve">
+    <value>Ajustes dañados: se usan los atajos predeterminados</value>
+  </data>
+
+  <!-- Nombre del reporte para soporte (su contenido sigue en español) -->
+  <data name="Report.FilePrefix" xml:space="preserve">
+    <value>Acetato-reporte</value>
+  </data>
 </root>
