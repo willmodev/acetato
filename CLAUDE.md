@@ -71,8 +71,13 @@ Si algo excede el límite → **extraer** (método/clase/archivo). Los umbrales 
 `SonarLint.xml`; la severidad (`error`) en `.editorconfig`.
 
 ## Idioma y copy
-- **UI en español (es-ES).** Labels: *Lápiz, Borrador, Flecha, Rectángulo, Grosor, Tinta,
-  Deshacer, Rehacer, Limpiar todo, Cerrar.* Sentence case, 1–2 palabras, **sin emoji**, sin voz.
+- **UI en español e inglés: todo texto visible va en los archivos de textos** (HU-39):
+  `src/Acetato.Application/Localization/Texts.resx` (español, idioma base) y `Texts.en.resx`
+  (inglés de EE. UU.), con las mismas claves. En XAML se pide con `{loc:T Clave}`; en código,
+  con `TextCatalog`. Nunca un texto escrito a mano en una pantalla: dos tests lo impiden.
+  Labels: *Lápiz, Borrador, Flecha, Rectángulo, Grosor, Tinta, Deshacer, Limpiar todo,
+  Cerrar.* Sentence case, 1–2 palabras, **sin emoji**, sin voz. El inglés sigue las palabras
+  clave de «Writing in English» del design system.
 - **Comentarios de código en español.**
 - **Commits: Conventional Commits** (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`)
   — exigido por el DoD del backlog.

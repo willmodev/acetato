@@ -60,7 +60,7 @@ multi-monitor con DPI mixto, atajos configurables, recordar la sesión.
 |---|---|---|---|
 | B1 | **Migrar a .NET 10 (LTS)** | .NET 9 queda sin parches de seguridad el **10-11-2026**. .NET 10 tiene soporte hasta nov-2028. Vender sobre un runtime sin soporte es un riesgo y mala señal en la certificación. | 0,5–1 día |
 | B2 | **Prueba de 7 días + suscripción (licencia)** | Es el modelo de negocio. Ver §5 y §6. | 4–6 días |
-| B3 | **Idioma inglés** | Todos los competidores lo tienen; sin inglés el mercado se reduce a hispanohablantes. Hoy los textos están escritos dentro de las pantallas; hay que sacarlos a archivos de idioma y elegir idioma según Windows. | 3–5 días |
+| B3 | **Idioma inglés** ✅ *Hecho en el SPEC 17 (HU-39).* | Todos los competidores lo tienen; sin inglés el mercado se reduce a hispanohablantes. Hoy los textos están escritos dentro de las pantallas; hay que sacarlos a archivos de idioma y elegir idioma según Windows. | 3–5 días |
 | B4 | **Manejo global de errores + registro (log)** | Hoy un error inesperado cierra la app sin dejar rastro. Con clientes que pagan hay que poder diagnosticar ("envíame el archivo de log"). | 1–2 días |
 | B5 | **Una sola instancia** | Si se abre dos veces, la segunda pelea por los atajos (ya vimos ese problema con los procesos "zombi" en desarrollo). | 0,5 día |
 | B6 | **Versión visible + "Acerca de"** | Soporte y actualizaciones necesitan saber qué versión tiene el usuario. Hoy el proyecto no declara versión. | 0,5 día |
