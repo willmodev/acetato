@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:b="clr-namespace:Acetato.Presentation.Behaviors"
         xmlns:vm="clr-namespace:Acetato.Presentation.ViewModels"
+        xmlns:loc="clr-namespace:Acetato.Presentation.Localization"
         WindowStyle="None"
         ResizeMode="NoResize"
         AllowsTransparency="True"
@@ -236,13 +237,13 @@
                    AllowsTransparency="True" StaysOpen="True" Focusable="False" PopupAnimation="Fade">
                 <Border Style="{StaticResource WelcomeCard}" DataContext="{Binding Welcome}">
                     <StackPanel>
-                        <TextBlock Style="{StaticResource WelcomeTitle}" Text="Te damos la bienvenida a Acetato" />
+                        <TextBlock Style="{StaticResource WelcomeTitle}" Text="{loc:T Welcome.Title}" />
                         <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource WelcomeRowTemplate}"
                                       Focusable="False" />
                         <TextBlock Style="{StaticResource WelcomeNote}"
-                                   Text="Acetato sigue abierto junto al reloj, aunque no se vea." />
-                        <TextBlock Style="{StaticResource WelcomeNote}" Text="Puedes cambiar los atajos en Ajustes." />
-                        <Button Style="{StaticResource WelcomeButton}" Content="Entendido"
+                                   Text="{loc:T Welcome.TrayNote}" />
+                        <TextBlock Style="{StaticResource WelcomeNote}" Text="{loc:T Welcome.SettingsNote}" />
+                        <Button Style="{StaticResource WelcomeButton}" Content="{loc:T Welcome.Ok}"
                                 Command="{Binding DismissCommand}" />
                     </StackPanel>
                 </Border>

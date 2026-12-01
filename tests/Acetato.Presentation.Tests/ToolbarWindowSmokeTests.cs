@@ -50,7 +50,7 @@ public sealed class ToolbarWindowSmokeTests
     private static (List<string> Labels, bool HasTooltipStyle) LoadToolbar()
     {
         using var coordinator = TestCoordinators.Started();
-        using var shortcuts = new ToolbarShortcuts(coordinator);
+        using var shortcuts = new ToolbarShortcuts(coordinator, TestLanguage.Catalog());
         var settings = new DrawingSettings();
         var controller = Substitute.For<IOverlayController>();
         var dragHandler = Substitute.For<IWindowDragHandler>();
@@ -89,7 +89,7 @@ public sealed class ToolbarWindowSmokeTests
 
     private static List<(string Text, bool Mono, bool Visible)> RenderHint(string? shortcut)
     {
-        var hint = new ShortcutHint("Deshacer", HotkeyAction.Undo) { Shortcut = shortcut };
+        var hint = new ShortcutHint("Toolbar.Undo", HotkeyAction.Undo) { Label = "Deshacer", Shortcut = shortcut };
         var presenter = new ContentPresenter
         {
             Content = hint,

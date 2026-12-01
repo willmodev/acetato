@@ -87,7 +87,7 @@ public sealed class WelcomeCardSmokeTests
     private static T RenderCard<T>(Func<FrameworkElement, T> read)
     {
         using var coordinator = TestCoordinators.Started();
-        using var shortcuts = new ToolbarShortcuts(coordinator);
+        using var shortcuts = new ToolbarShortcuts(coordinator, TestLanguage.Catalog());
         using var card = TestWelcome.Card(Substitute.For<IOverlayController>(), shortcuts);
         var border = (Border)WelcomePopup(new ToolbarWindow()).Child;
         border.DataContext = card;

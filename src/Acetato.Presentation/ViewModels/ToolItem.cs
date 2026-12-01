@@ -22,10 +22,10 @@ public sealed partial class ToolItem : ObservableObject
     /// <summary>Herramienta que selecciona este botón.</summary>
     public ToolKind Kind { get; }
 
-    /// <summary>Tooltip: nombre en español y, si lo hay, el atajo.</summary>
+    /// <summary>Tooltip: nombre en el idioma vigente y, si lo hay, el atajo.</summary>
     public ShortcutHint Hint { get; }
 
-    /// <summary>Etiqueta accesible, en español.</summary>
+    /// <summary>Etiqueta accesible, en el idioma vigente.</summary>
     public string Label => Hint.Label;
 
     /// <summary>Geometría del icono Lucide.</summary>

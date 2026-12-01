@@ -230,4 +230,97 @@
   <data name="Action.DeleteSelection" xml:space="preserve">
     <value>Borrar selección</value>
   </data>
+
+  <!-- Tooltips de la barra -->
+  <data name="Toolbar.MoveBar" xml:space="preserve">
+    <value>Mover barra</value>
+  </data>
+  <data name="Toolbar.HideBar" xml:space="preserve">
+    <value>Ocultar barra</value>
+  </data>
+  <data name="Toolbar.ShowBar" xml:space="preserve">
+    <value>Mostrar barra</value>
+  </data>
+  <data name="Toolbar.Pointer" xml:space="preserve">
+    <value>Puntero</value>
+  </data>
+  <data name="Toolbar.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Toolbar.Thickness" xml:space="preserve">
+    <value>Grosor</value>
+  </data>
+  <data name="Toolbar.Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Toolbar.Clear" xml:space="preserve">
+    <value>Limpiar todo</value>
+  </data>
+  <data name="Toolbar.Capture" xml:space="preserve">
+    <value>Recortar</value>
+  </data>
+  <data name="Toolbar.Whiteboard" xml:space="preserve">
+    <value>Pizarra</value>
+  </data>
+  <data name="Toolbar.Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Toolbar.Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+
+  <!-- Herramientas de la barra -->
+  <data name="Tool.Move" xml:space="preserve">
+    <value>Mover</value>
+  </data>
+  <data name="Tool.Pencil" xml:space="preserve">
+    <value>Lápiz</value>
+  </data>
+  <data name="Tool.Highlighter" xml:space="preserve">
+    <value>Resaltador</value>
+  </data>
+  <data name="Tool.Laser" xml:space="preserve">
+    <value>Láser</value>
+  </data>
+  <data name="Tool.Eraser" xml:space="preserve">
+    <value>Borrador</value>
+  </data>
+  <data name="Tool.Line" xml:space="preserve">
+    <value>Línea</value>
+  </data>
+  <data name="Tool.Arrow" xml:space="preserve">
+    <value>Flecha</value>
+  </data>
+  <data name="Tool.Rectangle" xml:space="preserve">
+    <value>Rectángulo</value>
+  </data>
+  <data name="Tool.Ellipse" xml:space="preserve">
+    <value>Elipse</value>
+  </data>
+  <data name="Tool.Text" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+
+  <!-- Tarjeta de bienvenida -->
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Te damos la bienvenida a Acetato</value>
+  </data>
+  <data name="Welcome.Toggle" xml:space="preserve">
+    <value>Mostrar u ocultar</value>
+  </data>
+  <data name="Welcome.Pointer" xml:space="preserve">
+    <value>Volver a usar la pantalla</value>
+  </data>
+  <data name="Welcome.Collapse" xml:space="preserve">
+    <value>Plegar la barra</value>
+  </data>
+  <data name="Welcome.TrayNote" xml:space="preserve">
+    <value>Acetato sigue abierto junto al reloj, aunque no se vea.</value>
+  </data>
+  <data name="Welcome.SettingsNote" xml:space="preserve">
+    <value>Puedes cambiar los atajos en Ajustes.</value>
+  </data>
+  <data name="Welcome.Ok" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
 </root>
