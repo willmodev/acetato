@@ -19,6 +19,7 @@ using Acetato.Infrastructure.Settings;
 using Acetato.Infrastructure.Startup;
 using Acetato.Presentation.Diagnostics;
 using Acetato.Presentation.Lifetime;
+using Acetato.Presentation.Localization;
 using Acetato.Presentation.Overlay;
 using Acetato.Presentation.Settings;
 using Acetato.Presentation.ViewModels;
@@ -79,6 +80,8 @@ public partial class App : System.Windows.Application
     private void StartApplication(AppDiagnostics diagnostics)
     {
         _services = BuildServiceProvider(diagnostics);
+        // El idioma primero (HU-39): antes de cualquier pantalla, atajo o aviso de Windows.
+        Translations.Current.Attach(_services.GetRequiredService<TextCatalog>());
         // Como se cerró (HU-29): antes de la barra y de los atajos, que siguen la herramienta.
         _services.GetRequiredService<SessionMemory>().Start();
         InitializeToolbar();
