@@ -32,7 +32,7 @@ public sealed class SettingsViewModelTests : IDisposable
             _coordinator,
             Substitute.For<IWindowDragHandler>(),
             new SettingsDrawingServices(_drawing, _preferences),
-            Substitute.For<IStartupRegistration>(),
+            TestGeneral.Services(),
             TestAbout.Services());
     }
 

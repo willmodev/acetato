@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Acetato.Presentation.Localization;
 using Acetato.Presentation.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -21,7 +22,7 @@ public sealed class WelcomeShortcutRow : ObservableObject
     }
 
     /// <summary>Tecla vigente («Ctrl+Alt+D», «Esc») o «Sin atajo».</summary>
-    public string Key => _hint.Shortcut ?? HotkeyMessages.NoChord;
+    public string Key => _hint.Shortcut ?? Translations.Current[HotkeyMessages.NoChord];
 
     /// <summary>Lo que hace la tecla («Mostrar u ocultar»).</summary>
     public string Label => _hint.Label;

@@ -32,4 +32,202 @@
   <data name="Tray.Exit" xml:space="preserve">
     <value>Exit</value>
   </data>
+
+  <!-- Ventana Ajustes -->
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Settings.ResetAll" xml:space="preserve">
+    <value>Reset all</value>
+  </data>
+  <data name="Settings.ResetAllQuestion" xml:space="preserve">
+    <value>Reset all shortcuts</value>
+  </data>
+  <data name="Settings.Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Settings.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Settings.Startup" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="Settings.StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="Settings.StartupHint" xml:space="preserve">
+    <value>Stays hidden next to the clock</value>
+  </data>
+  <data name="Settings.StartupRefused" xml:space="preserve">
+    <value>Could not be changed</value>
+  </data>
+  <data name="Settings.Drawing" xml:space="preserve">
+    <value>Drawing</value>
+  </data>
+  <data name="Settings.InkPairs" xml:space="preserve">
+    <value>Gradient inks</value>
+  </data>
+  <data name="Settings.InkPairsHint" xml:space="preserve">
+    <value>Each ink blends into a neighboring hue</value>
+  </data>
+  <data name="Settings.FreeResize" xml:space="preserve">
+    <value>Free transform</value>
+  </data>
+  <data name="Settings.FreeResizeHint" xml:space="preserve">
+    <value>Stretches with the handle. Off, it scales evenly</value>
+  </data>
+  <data name="Settings.AlwaysOn" xml:space="preserve">
+    <value>Always on</value>
+  </data>
+  <data name="Settings.WhileDrawing" xml:space="preserve">
+    <value>Only while drawing</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings.CopyVersion" xml:space="preserve">
+    <value>Copy version</value>
+  </data>
+  <data name="Settings.ReportProblem" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="Settings.ReportHint" xml:space="preserve">
+    <value>Creates a .zip on the desktop to send to support</value>
+  </data>
+  <data name="Settings.ReportSaved" xml:space="preserve">
+    <value>Report saved to the desktop</value>
+  </data>
+  <data name="Settings.ReportFailed" xml:space="preserve">
+    <value>Could not create the report</value>
+  </data>
+  <data name="Settings.ShowWelcome" xml:space="preserve">
+    <value>Show welcome</value>
+  </data>
+
+  <!-- Filas de atajos en Ajustes -->
+  <data name="Hotkey.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Hotkey.Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Hotkey.Unavailable" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="Hotkey.NoChord" xml:space="preserve">
+    <value>No shortcut</value>
+  </data>
+  <data name="Hotkey.Capturing" xml:space="preserve">
+    <value>Press the keys…</value>
+  </data>
+  <data name="Hotkey.UnsupportedKey" xml:space="preserve">
+    <value>Key not supported</value>
+  </data>
+  <data name="Hotkey.TakenByOtherApp" xml:space="preserve">
+    <value>In use by another app</value>
+  </data>
+  <data name="Hotkey.MissingModifier" xml:space="preserve">
+    <value>Use Ctrl, Alt or Win</value>
+  </data>
+  <data name="Hotkey.ShiftOnly" xml:space="preserve">
+    <value>Shift needs another modifier</value>
+  </data>
+  <data name="Hotkey.ReservedBySystem" xml:space="preserve">
+    <value>Reserved by Windows</value>
+  </data>
+  <data name="Hotkey.TakenBy" xml:space="preserve">
+    <value>Already used by {0}</value>
+  </data>
+
+  <!-- Nombre de cada acción con atajo (las claves siguen los nombres de HotkeyAction) -->
+  <data name="Action.Toggle" xml:space="preserve">
+    <value>Show/hide</value>
+  </data>
+  <data name="Action.DrawingModeToggle" xml:space="preserve">
+    <value>Drawing mode</value>
+  </data>
+  <data name="Action.ToggleToolbarCollapsed" xml:space="preserve">
+    <value>Collapse toolbar</value>
+  </data>
+  <data name="Action.ColorRed" xml:space="preserve">
+    <value>Red ink</value>
+  </data>
+  <data name="Action.ColorBlue" xml:space="preserve">
+    <value>Blue ink</value>
+  </data>
+  <data name="Action.ColorYellow" xml:space="preserve">
+    <value>Yellow ink</value>
+  </data>
+  <data name="Action.ColorGreen" xml:space="preserve">
+    <value>Green ink</value>
+  </data>
+  <data name="Action.ColorWhite" xml:space="preserve">
+    <value>White ink</value>
+  </data>
+  <data name="Action.ColorBlack" xml:space="preserve">
+    <value>Black ink</value>
+  </data>
+  <data name="Action.ColorGradient" xml:space="preserve">
+    <value>Gradient</value>
+  </data>
+  <data name="Action.Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Action.Clear" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="Action.CycleTool" xml:space="preserve">
+    <value>Next tool</value>
+  </data>
+  <data name="Action.SelectMoveTool" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Action.SelectPencilTool" xml:space="preserve">
+    <value>Pen</value>
+  </data>
+  <data name="Action.SelectHighlighterTool" xml:space="preserve">
+    <value>Highlighter</value>
+  </data>
+  <data name="Action.SelectLaserTool" xml:space="preserve">
+    <value>Laser</value>
+  </data>
+  <data name="Action.SelectEraserTool" xml:space="preserve">
+    <value>Eraser</value>
+  </data>
+  <data name="Action.SelectLineTool" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="Action.SelectArrowTool" xml:space="preserve">
+    <value>Arrow</value>
+  </data>
+  <data name="Action.SelectRectangleTool" xml:space="preserve">
+    <value>Rectangle</value>
+  </data>
+  <data name="Action.SelectEllipseTool" xml:space="preserve">
+    <value>Ellipse</value>
+  </data>
+  <data name="Action.SelectTextTool" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Action.ThicknessUp" xml:space="preserve">
+    <value>Thicker</value>
+  </data>
+  <data name="Action.ThicknessDown" xml:space="preserve">
+    <value>Thinner</value>
+  </data>
+  <data name="Action.Capture" xml:space="preserve">
+    <value>Snip</value>
+  </data>
+  <data name="Action.CycleWhiteboard" xml:space="preserve">
+    <value>Whiteboard</value>
+  </data>
+  <data name="Action.EnterPointerMode" xml:space="preserve">
+    <value>Pointer</value>
+  </data>
+  <data name="Action.DeleteSelection" xml:space="preserve">
+    <value>Delete selection</value>
+  </data>
 </root>

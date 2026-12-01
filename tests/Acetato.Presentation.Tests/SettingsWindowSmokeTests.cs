@@ -73,7 +73,7 @@ public sealed class SettingsWindowSmokeTests
             coordinator,
             Substitute.For<IWindowDragHandler>(),
             new SettingsDrawingServices(new DrawingSettings(), Substitute.For<IDrawingPreferencesStore>()),
-            Substitute.For<IStartupRegistration>(),
+            TestGeneral.Services(),
             TestAbout.Services());
         var window = new SettingsWindow();
 

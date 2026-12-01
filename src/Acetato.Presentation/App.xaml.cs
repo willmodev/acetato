@@ -312,6 +312,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IClipboardWriter, ClipboardWriter>();
         services.AddSingleton<SettingsAboutServices>();
         services.AddSingleton<SettingsDrawingServices>();
+        services.AddSingleton<SettingsGeneralServices>();
         services.AddSingleton<SettingsViewModelFactory>();
         services.AddSingleton<SettingsWindowLauncher>();
 

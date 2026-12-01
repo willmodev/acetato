@@ -67,7 +67,7 @@ public sealed class ToolbarWindowSmokeTests
                 coordinator,
                 dragHandler,
                 new SettingsDrawingServices(settings, Substitute.For<IDrawingPreferencesStore>()),
-                Substitute.For<IStartupRegistration>(),
+                TestGeneral.Services(),
                 TestAbout.Services())), shortcuts, new ToolbarLayout(), whiteboard);
         using var welcome = TestWelcome.Card(controller, shortcuts);
         using var viewModel = new ToolbarViewModel(broadcaster, settings, controller, chrome, welcome);

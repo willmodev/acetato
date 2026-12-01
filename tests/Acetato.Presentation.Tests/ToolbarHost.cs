@@ -49,7 +49,7 @@ internal static class ToolbarHost
                 coordinator,
                 dragHandler,
                 new SettingsDrawingServices(settings, Substitute.For<IDrawingPreferencesStore>()),
-                Substitute.For<IStartupRegistration>(),
+                TestGeneral.Services(),
                 TestAbout.Services()));
         var chrome = new ToolbarChrome(dragHandler, launcher, shortcuts, layout, whiteboard);
         using var welcome = TestWelcome.Card(controller, shortcuts);

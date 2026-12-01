@@ -14,7 +14,7 @@ public sealed class StartupOptionViewModelTests
     private StartupOptionViewModel Create(bool enabledInWindows)
     {
         _registration.IsEnabled.Returns(enabledInWindows);
-        return new StartupOptionViewModel(_registration);
+        return new StartupOptionViewModel(_registration, TestLanguage.Catalog());
     }
 
     [Theory]
