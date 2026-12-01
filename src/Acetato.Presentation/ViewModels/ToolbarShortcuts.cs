@@ -58,7 +58,7 @@ public sealed class ToolbarShortcuts : IDisposable
     {
         hint.Label = Texts.Get(hint.LabelKey);
         hint.Shortcut = hint.Action is { } action && ChordOf(action) is { } chord
-            ? KeyChordText.Format(chord)
+            ? KeyChordText.Format(chord, Texts.Language)
             : null;
     }
 

@@ -323,4 +323,30 @@
   <data name="Welcome.Ok" xml:space="preserve">
     <value>Got it</value>
   </data>
+
+  <!-- Nombres de teclas que cambian con el idioma -->
+  <data name="Key.Shift" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Key.Space" xml:space="preserve">
+    <value>Space</value>
+  </data>
+  <data name="Key.Back" xml:space="preserve">
+    <value>Backspace</value>
+  </data>
+  <data name="Key.Delete" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="Key.Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Key.End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Key.PageUp" xml:space="preserve">
+    <value>PgUp</value>
+  </data>
+  <data name="Key.PageDown" xml:space="preserve">
+    <value>PgDn</value>
+  </data>
 </root>

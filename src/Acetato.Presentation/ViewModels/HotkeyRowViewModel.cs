@@ -85,7 +85,7 @@ internal sealed partial class HotkeyRowViewModel : ObservableObject
         var map = _coordinator.Map;
         var chord = map.ChordOf(Action);
         HasChord = chord.HasValue;
-        CurrentChordText = chord is { } current ? KeyChordText.Format(current) : _texts.Get(HotkeyMessages.NoChord);
+        CurrentChordText = chord is { } current ? KeyChordText.Format(current, _texts.Language) : _texts.Get(HotkeyMessages.NoChord);
         IsDefault = map.IsDefault(Action);
         IsUnavailable = _coordinator.Unavailable.Contains(Action);
         OnPropertyChanged(nameof(Label));
