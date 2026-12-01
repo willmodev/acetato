@@ -61,7 +61,9 @@ with its XAML key.
 There is almost no copy in Acetato — that is the point. Text appears only in
 **tooltips, the Settings window and the welcome card.** Rules:
 
-- **Language: Spanish (es-ES).** Toolbar labels, in bar order: *Mover barra,
+- **Language: Spanish (es-ES) and US English (en-US)**, chosen in *Ajustes › Idioma*
+  (HU-39). Spanish is designed and written first; English follows *WRITING IN
+  ENGLISH* below. Spanish toolbar labels, in bar order: *Mover barra,
   Ocultar barra (Mostrar barra when collapsed), Puntero, Mover, Lápiz, Resaltador, Láser, Borrador, Línea, Flecha, Rectángulo, Elipse,
   Texto, Color, Grosor, Deshacer, Limpiar todo, Recortar, Pizarra, Ajustes, Cerrar.*
 - **Voice: none.** The product does not "speak". No first or second person, no
@@ -72,16 +74,17 @@ There is almost no copy in Acetato — that is the point. Text appears only in
 - **One or two words, max.** A tooltip is a noun (*Lápiz*) or a short verb
   phrase (*Limpiar todo*). Never a sentence inside the toolbar.
 - **Casing: Sentence case** (*Limpiar todo*, not *Limpiar Todo*). Settings block
-  headings too (*Inicio*, *Dibujo*, *Siempre activos*, *Solo al dibujar*, *Acerca de*).
+  headings too (*Idioma*, *Inicio*, *Dibujo*, *Siempre activos*, *Solo al dibujar*, *Acerca de*).
 - **Settings hints** (one line under an option, `--fg-3`, 11px) may be a short
   phrase with no final period: *Cada tinta pasa a un tono vecino*. Only in
   Settings, never in the toolbar.
 - **No punctuation** ending labels. No exclamation marks, ever.
 - **No emoji.** Not in UI, not in docs-facing strings. Icons carry meaning.
 - **Keyboard hints** are monospace key caps next to the label, written in
-  Spanish and joined with `+`: `Lápiz  Ctrl+P`, `Limpiar todo  Ctrl+Retroceso`,
+  the interface language and joined with `+`: `Lápiz  Ctrl+P`, `Limpiar todo  Ctrl+Retroceso`,
   `Cerrar  Ctrl+Alt+D`, `Puntero  Esc`, `Ocultar barra  Ctrl+Alt+H`. Key names: `Ctrl`, `Alt`, `Mayús`, `Win`,
-  `Espacio`, `Retroceso`, `Supr`, `RePág`, `AvPág`, `Inicio`, `Fin`, `Esc`. Actions without a
+  `Espacio`, `Retroceso`, `Supr`, `RePág`, `AvPág`, `Inicio`, `Fin`, `Esc` (English names in
+  *WRITING IN ENGLISH*). Actions without a
   shortcut (Mover barra, Color, Grosor, Ajustes) show the name only.
 - **Settings messages** are short and concrete: *Ya la usa Lápiz*, *En uso por
   otra aplicación*, *Tecla no admitida*, *Usa Ctrl, Alt o Win*, *Mayús necesita
@@ -98,6 +101,59 @@ Examples (avoid): `¡Dibuja ahora!`, `Tu lápiz favorito`, `Haz clic para borrar
 
 ---
 
+## WRITING IN ENGLISH (HU-39)
+
+Acetato can also show its interface in English. English copy follows the same
+tone rules as Spanish; this is what changes or needs care.
+
+- **US English**, the one Windows and almost every competitor use: *Color*, not *Colour*.
+- **Sentence case**, as in Spanish: *Clear all*, *Report a problem*, not *Clear All*.
+  No final period on labels, no exclamation marks, no emoji.
+- **No voice**, except the welcome card, which speaks to the user as in Spanish:
+  *Welcome to Acetato*.
+- **Key names in English:** `Shift`, `Space`, `Backspace`, `Del`, `Home`, `End`,
+  `PgUp`, `PgDn`. `Ctrl`, `Alt`, `Win`, `Esc` and `Num 0`–`Num 9` do not change.
+- ***Español* and *English* are always written in their own language**, whatever
+  the interface language, so everyone finds theirs.
+- **If an English text does not fit**, shorten the English text; the layout does
+  not grow for it.
+- What only support reads (the error log and the report's diagnostics) stays in
+  Spanish in both languages.
+
+Approved keywords. The rest of the copy is translated following this list.
+
+| Spanish | English | Note |
+|---|---|---|
+| Mover | Move | |
+| Lápiz | Pen | *Pencil* reads as a graphite stroke; Epic Pen, ZoomIt and Presentify use *Pen*. |
+| Resaltador | Highlighter | |
+| Láser | Laser | |
+| Borrador | Eraser | |
+| Línea · Flecha · Rectángulo · Elipse · Texto | Line · Arrow · Rectangle · Ellipse · Text | |
+| Color · Tinta | Color · Ink | *Tinta roja* → *Red ink*. |
+| Grosor | Thickness | *Size* gets confused with the font size. |
+| Degradado | Gradient | |
+| Deshacer · Limpiar todo | Undo · Clear all | |
+| Recortar | Snip | The word of Windows' Snipping Tool in English; *Crop* sounds like trimming an existing image. |
+| Pizarra | Whiteboard | |
+| Puntero | Pointer | |
+| Plegar barra · Ocultar barra · Mostrar barra | Collapse toolbar · Hide toolbar · Show toolbar | |
+| Ajustes · Cerrar | Settings · Close | |
+| Idioma · Como Windows | Language · Match Windows | |
+| Inicio · Abrir al iniciar Windows | Startup · Start with Windows | |
+| Se queda escondido junto al reloj | Stays hidden next to the clock | |
+| Dibujo · Tintas degradadas · Transformación libre | Drawing · Gradient inks · Free transform | |
+| Siempre activos · Solo al dibujar | Always on · Only while drawing | |
+| Sin atajo · Restaurar todo | No shortcut · Reset all | |
+| Acerca de · Copiar versión · Reportar problema · Ver bienvenida | About · Copy version · Report a problem · Show welcome | |
+| Activar dibujo · Salir (tray) | Start drawing · Exit | |
+| Te damos la bienvenida a Acetato · Entendido | Welcome to Acetato · Got it | |
+| Acetato sigue abierto junto al reloj, aunque no se vea | Acetato stays open next to the clock, even when you can't see it | |
+| Mayús · Espacio · Retroceso · Supr | Shift · Space · Backspace · Del | |
+| Inicio · Fin · RePág · AvPág | Home · End · PgUp · PgDn | |
+
+---
+
 ## VISUAL FOUNDATIONS
 
 **Overall mood.** Dark, translucent, weightless. The bar should feel like a
@@ -110,7 +166,7 @@ to forget.
 holds up over light and dark content. `--fg-3` is for disabled icons and hints
 only — never text that must be read. The **teal accent** (`#2FD9C4`) is the only
 chromatic moment in the UI: the active tool, the chosen thickness and ink, and
-the shortcut being captured in Settings. `--danger` appears only in Settings
+the shortcut being captured and the chosen language in Settings. `--danger` appears only in Settings
 messages. Inks never appear as UI chrome.
 
 **Transparency & blur.** Today the bar and popovers are **translucent without
@@ -205,7 +261,7 @@ Popovers open directly below their trigger; tooltips too. The welcome card sits
 right below the bar (above it if it does not fit) and follows it. Settings is the only
 other window (480 × 600, own draggable title, *Cerrar* button, *Restaurar todo*
 footer with inline confirmation — never a system dialog). *Restaurar todo*
-resets shortcuts only, not the *Dibujo* options.
+resets shortcuts only, not the *Dibujo* options nor the language.
 
 **Acerca de** (HU-33) is Settings' last block, after the shortcuts: a row with
 *Acetato 0.9.0* (the screen version, without the commit code) and the text
@@ -244,7 +300,7 @@ No new colors, no accent.
   (`Ctrl+Alt+D`). `Esc` only leaves drawing mode. Closing Acetato before
   *Entendido* shows it again next time; existing users see it once too.
   Excluded from captures, like the bar.
-- **Start with Windows.** A new **Inicio** block, first in Settings, with the
+- **Start with Windows.** An **Inicio** block, right below *Idioma* in Settings, with the
   switch *Abrir al iniciar Windows* and its hint *Se queda escondido junto al
   reloj*. Off by default. On, Acetato opens at sign-in with no bar and no layer,
   only the tray icon; `Ctrl+Alt+D` or *Activar dibujo* shows it, and the welcome
@@ -267,6 +323,18 @@ of the user while it can stay open.
   Acetato closes. It is the only system dialog Acetato shows.
 - Neither the log nor the report keeps what was drawn, annotation text or
   what is on screen.
+
+**Language block (HU-39).** *Idioma* is Settings' first block: three joined
+buttons, *Como Windows | Español | English*, aligned with the row labels and with
+no hint. Default *Como Windows*: Spanish if Windows is in any Spanish variant,
+English for any other language. Picking one changes the whole interface at once,
+Settings included, without closing it, and saves at once.
+
+**Joined buttons** (`SettingsSegmented`, HU-39). A `--chrome-solid-2` box with a
+`--stroke-1` border, `--r-swatch` corners and 2px padding; inside, each option is
+11px text in `--fg-2`, 22px tall, `--r-tight` corners, no separators. Hover:
+`--hover` and `--fg-1`. Chosen: `--accent-fill` and `--accent`, no extra border.
+One is always chosen; there is no empty state.
 
 **Settings switch** (`SettingsSwitch`, HU-27). For on/off options in the
 *Inicio* and *Dibujo* blocks: a 32 × 18 pill (`--switch-w/h`; in the app `Size.Switch.*` and
