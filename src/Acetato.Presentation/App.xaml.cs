@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
+using Acetato.Application.Localization;
 using Acetato.Application.Overlay;
 using Acetato.Application.Session;
 using Acetato.Application.Startup;
@@ -11,6 +12,7 @@ using Acetato.Domain;
 using Acetato.Infrastructure.Capture;
 using Acetato.Infrastructure.Hotkeys;
 using Acetato.Infrastructure.Input;
+using Acetato.Infrastructure.Localization;
 using Acetato.Infrastructure.Monitors;
 using Acetato.Infrastructure.Overlay;
 using Acetato.Infrastructure.Settings;
@@ -229,11 +231,21 @@ public partial class App : System.Windows.Application
     {
         var services = new ServiceCollection();
         diagnostics.Register(services);
+        RegisterLanguage(services);
         RegisterDrawingAndScreenClip(services);
         RegisterInfrastructure(services);
         RegisterOverlay(services);
         services.AddSingleton<TrayViewModel>();
         return services.BuildServiceProvider();
+    }
+
+    // Idioma (HU-39): la elección guardada, el idioma de Windows y el catálogo de textos.
+    private static void RegisterLanguage(IServiceCollection services)
+    {
+        services.AddSingleton<ILanguageStore>(sp => new JsonLanguageStore(Logger<JsonLanguageStore>(sp)));
+        services.AddSingleton<ISystemLanguage, WindowsSystemLanguage>();
+        services.AddSingleton<LanguageSettings>();
+        services.AddSingleton<TextCatalog>();
     }
 
     // Estado del trazo activo (HU-05/06) y recorte de pantalla de Windows (HU-23).
