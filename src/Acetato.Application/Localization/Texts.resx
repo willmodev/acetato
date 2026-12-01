@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Textos de Acetato en español, el idioma base (HU-39). Texts.en.resx tiene las mismas
+  claves en inglés. Toda clave nueva va en los dos archivos: un test lo comprueba.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- General -->
+  <data name="App.Name" xml:space="preserve">
+    <value>Acetato</value>
+  </data>
+
+  <!-- Menú del ícono junto al reloj -->
+  <data name="Tray.Activate" xml:space="preserve">
+    <value>Activar dibujo</value>
+  </data>
+  <data name="Tray.Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Tray.Exit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+</root>
