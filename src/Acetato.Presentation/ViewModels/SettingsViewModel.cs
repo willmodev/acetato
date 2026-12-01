@@ -10,7 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace Acetato.Presentation.ViewModels;
 
 /// <summary>
-/// ViewModel de la ventana Ajustes (HU-21): los bloques «Inicio» (HU-37) y «Dibujo» (HU-27), los atajos,
+/// ViewModel de la ventana Ajustes (HU-21): los bloques «Idioma» (HU-39), «Inicio» (HU-37) y «Dibujo» (HU-27), los atajos,
 /// en dos bloques: «Siempre activos» y «Solo al dibujar», y «Acerca de» (HU-33). Solo una
 /// fila captura a la vez (<see cref="CapturingRow"/>, que recibe las teclas). Escucha
 /// al coordinador para refrescar las filas y al catálogo de textos para rehacerlos al
@@ -59,6 +59,7 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _preferences = drawing.Preferences;
         _about = about;
         _texts = general.Texts;
+        Language = new LanguageOptionViewModel(general.Language);
         Startup = new StartupOptionViewModel(general.Startup, _texts);
         DragHandler = dragHandler;
         _rows = [.. HotkeyCatalog.All.Select(definition => new HotkeyRowViewModel(definition.Action, coordinator, _texts))];
@@ -77,6 +78,9 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     /// <summary>Inicia el arrastre nativo de la ventana desde el título.</summary>
     public IWindowDragHandler DragHandler { get; }
+
+    /// <summary>Bloque «Idioma»: Como Windows, Español o English (HU-39).</summary>
+    public LanguageOptionViewModel Language { get; }
 
     /// <summary>Bloque «Inicio»: abrir al iniciar Windows (HU-37).</summary>
     public StartupOptionViewModel Startup { get; }

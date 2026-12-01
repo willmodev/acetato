@@ -1,7 +1,7 @@
 <!--
   Estilos de la ventana Ajustes (HU-21). Solo tokens vía StaticResource; nada de
-  colores hardcodeados. El acento teal marca ÚNICAMENTE la fila que captura y el
-  interruptor encendido.
+  colores hardcodeados. El acento teal marca ÚNICAMENTE la fila que captura, el
+  interruptor encendido y el idioma elegido.
   Depende de Tokens.xaml, Icons.xaml y ToolbarStyles.xaml (merged antes en App.xaml).
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -71,6 +71,49 @@
                             <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource Accent.Ring}" />
                             <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
                             <Setter TargetName="Knob" Property="Fill" Value="{StaticResource Accent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botones pegados (SettingsSegmented, HU-39), para el bloque «Idioma»: la opción elegida
+         lleva el acento, como el interruptor encendido. Sin separadores entre opciones. -->
+    <!-- La caja que junta las opciones. -->
+    <Style x:Key="SettingsSegmentedBox" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Chrome.Solid2}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Stroke.Outer}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource Radius.Swatch}" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Una opción: siempre hay una elegida, por eso son botones de radio. -->
+    <Style x:Key="SettingsSegment" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Fg.Resting}" />
+        <Setter Property="FontSize" Value="{StaticResource Text.Label}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Bg" Height="22" Padding="12,0" Background="Transparent"
+                            CornerRadius="{StaticResource Radius.Tight}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource Fill.Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource Fg.Primary}" />
+                        </Trigger>
+                        <!-- Después del hover: la elegida manda también con el mouse encima. -->
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource Accent.Fill}" />
+                            <Setter Property="Foreground" Value="{StaticResource Accent}" />
+                            <Setter Property="Cursor" Value="Arrow" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

@@ -1,7 +1,7 @@
 <!--
   Ventana Ajustes (HU-21). Ventana normal (no overlay): aparece en la barra de
   tareas y queda encima del overlay. Sin barra de título de Windows: título
-  propio arrastrable con WindowDragBehavior y botón Cerrar. Bloques Inicio (HU-37) y Dibujo (HU-27),
+  propio arrastrable con WindowDragBehavior y botón Cerrar. Bloques Idioma (HU-39), Inicio (HU-37) y Dibujo (HU-27),
   la lista de atajos y Acerca de (HU-33, con Ver bienvenida de HU-38). Code-behind solo con InitializeComponent (MVVM estricto).
 -->
 <Window x:Class="Acetato.Presentation.Views.SettingsWindow"
@@ -63,6 +63,25 @@
 
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
             <StackPanel Margin="20,4,20,16">
+                <!-- Idioma (HU-39): «Español» y «English» se escriben siempre en su propio idioma.
+                     Al tocar uno, toda la interfaz cambia al instante, esta ventana incluida. -->
+                <TextBlock Style="{StaticResource SettingsCaption}" Text="{loc:T Settings.Language}" />
+                <Grid MinHeight="30">
+                    <Border Style="{StaticResource SettingsSegmentedBox}">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource SettingsSegment}" GroupName="Language"
+                                         IsChecked="{Binding Language.IsSystem}"
+                                         Content="{loc:T Settings.LanguageSystem}" />
+                            <RadioButton Style="{StaticResource SettingsSegment}" GroupName="Language"
+                                         IsChecked="{Binding Language.IsSpanish}"
+                                         Content="{loc:T Settings.LanguageSpanish}" />
+                            <RadioButton Style="{StaticResource SettingsSegment}" GroupName="Language"
+                                         IsChecked="{Binding Language.IsEnglish}"
+                                         Content="{loc:T Settings.LanguageEnglish}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
                 <!-- Inicio (HU-37): lo guarda Windows. Si no acepta el cambio, el interruptor
                      vuelve atrás y la pista lo dice. -->
                 <TextBlock Style="{StaticResource SettingsCaption}" Text="{loc:T Settings.Startup}" />

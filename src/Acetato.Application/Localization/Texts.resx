@@ -374,4 +374,18 @@
   <data name="Report.FilePrefix" xml:space="preserve">
     <value>Acetato-reporte</value>
   </data>
+
+  <!-- Bloque Idioma de Ajustes («Español» y «English» se escriben igual en los dos) -->
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings.LanguageSystem" xml:space="preserve">
+    <value>Como Windows</value>
+  </data>
+  <data name="Settings.LanguageSpanish" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Settings.LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
 </root>
