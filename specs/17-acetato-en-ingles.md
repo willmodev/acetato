@@ -1,6 +1,6 @@
 # SPEC 17 — Acetato en inglés (HU-39)
 
-> **Estado:** Aprobado · **Depende de:** SPEC 05 (HU-21) — atajos configurables, SPEC 12 (HU-29) — `settings.json` por secciones, SPEC 13 (HU-32, HU-33) — avisos de error y «Acerca de», SPEC 16 (HU-37, HU-38) — bloque «Inicio» y bienvenida · **Fecha:** 2026-11-29
+> **Estado:** Implementado · **Depende de:** SPEC 05 (HU-21) — atajos configurables, SPEC 12 (HU-29) — `settings.json` por secciones, SPEC 13 (HU-32, HU-33) — avisos de error y «Acerca de», SPEC 16 (HU-37, HU-38) — bloque «Inicio» y bienvenida · **Fecha:** 2026-11-29
 > **Objetivo:** Que Acetato muestre todos sus textos en inglés o en español según el idioma de Windows, y que el usuario pueda cambiarlo al instante desde Ajustes.
 
 ---
@@ -192,35 +192,35 @@ Cada paso deja la app compilando, con `dotnet build -warnaserror` y `dotnet test
 
 ### Elegir el idioma
 
-- [ ] Ajustes muestra arriba de todo el bloque «Idioma» con «Como Windows | Español | English», y en una instalación nueva viene marcado «Como Windows».
-- [ ] Con «Como Windows» y Windows en español, Acetato sale en español.
-- [ ] Con «Como Windows» y Windows en inglés u otro idioma que no sea español, Acetato sale en inglés. Se comprueba con tests, porque cambiar el idioma de Windows exige cerrar sesión.
-- [ ] Tocar «English» con Ajustes abierto cambia Ajustes al instante, sin cerrarlo ni reiniciar.
-- [ ] Después de tocar «English», los textos de los botones de la barra salen en inglés y conservan su atajo.
-- [ ] Después de tocar «English», el menú de la bandeja dice «Start drawing», «Settings» y «Exit».
-- [ ] Con la tarjeta de bienvenida abierta, tocar «English» la cambia sin cerrarla.
-- [ ] Tocar «Español» devuelve todo lo anterior al español.
-- [ ] Al reiniciar Acetato, se mantiene el idioma elegido.
-- [ ] Con un `settings.json` anterior a esta versión y Windows en español, Acetato sigue en español y Ajustes marca «Como Windows».
-- [ ] Con un valor raro en la sección `language` de `settings.json`, Acetato arranca y cuenta como «Como Windows».
+- [x] Ajustes muestra arriba de todo el bloque «Idioma» con «Como Windows | Español | English», y en una instalación nueva viene marcado «Como Windows».
+- [x] Con «Como Windows» y Windows en español, Acetato sale en español.
+- [x] Con «Como Windows» y Windows en inglés u otro idioma que no sea español, Acetato sale en inglés. Se comprueba con tests, porque cambiar el idioma de Windows exige cerrar sesión.
+- [x] Tocar «English» con Ajustes abierto cambia Ajustes al instante, sin cerrarlo ni reiniciar.
+- [x] Después de tocar «English», los textos de los botones de la barra salen en inglés y conservan su atajo.
+- [x] Después de tocar «English», el menú de la bandeja dice «Start drawing», «Settings» y «Exit».
+- [x] Con la tarjeta de bienvenida abierta, tocar «English» la cambia sin cerrarla.
+- [x] Tocar «Español» devuelve todo lo anterior al español.
+- [x] Al reiniciar Acetato, se mantiene el idioma elegido.
+- [x] Con un `settings.json` anterior a esta versión y Windows en español, Acetato sigue en español y Ajustes marca «Como Windows».
+- [x] Con un valor raro en la sección `language` de `settings.json`, Acetato arranca y cuenta como «Como Windows».
 
 ### Qué se traduce
 
-- [ ] En inglés, los atajos se leen con nombres de teclas en inglés, por ejemplo «Ctrl+Shift+Backspace».
-- [ ] En inglés, el aviso de Windows de un error recuperado sale en inglés.
-- [ ] En inglés, el aviso de atajos no disponibles al arrancar sale en inglés.
-- [ ] En inglés, «Report a problem» deja en el escritorio un archivo «Acetato-report-….zip».
-- [ ] El registro de errores y el diagnóstico dentro del reporte siguen en español en los dos idiomas.
-- [ ] Los textos en inglés usan las palabras clave aprobadas en este spec.
-- [ ] En inglés, ningún texto de Ajustes, la barra, la bandeja ni la bienvenida se corta ni se sale de su espacio.
+- [x] En inglés, los atajos se leen con nombres de teclas en inglés, por ejemplo «Ctrl+Shift+Backspace».
+- [x] En inglés, el aviso de Windows de un error recuperado sale en inglés.
+- [x] En inglés, el aviso de atajos no disponibles al arrancar sale en inglés.
+- [x] En inglés, «Report a problem» deja en el escritorio un archivo «Acetato-report-….zip».
+- [x] El registro de errores y el diagnóstico dentro del reporte siguen en español en los dos idiomas.
+- [x] Los textos en inglés usan las palabras clave aprobadas en este spec.
+- [x] En inglés, ningún texto de Ajustes, la barra, la bandeja ni la bienvenida se corta ni se sale de su espacio.
 
 ### General
 
-- [ ] `dotnet build -warnaserror` y `dotnet test` en verde.
-- [ ] Hay un test que falla si una clave falta en uno de los dos archivos de textos o está vacía.
-- [ ] Hay un test que falla si un archivo XAML tiene un texto visible escrito directamente.
-- [ ] El artefacto «Acetato» y la copia del proyecto describen el bloque «Idioma», las reglas para escribir en inglés y la lista de palabras clave, y se actualizaron antes del código.
-- [ ] La HU-39 está en `BACKLOG.md`, B3 está marcado en el plan de lanzamiento y `CLAUDE.md` tiene la regla nueva de idioma.
+- [x] `dotnet build -warnaserror` y `dotnet test` en verde.
+- [x] Hay un test que falla si una clave falta en uno de los dos archivos de textos o está vacía.
+- [x] Hay un test que falla si un archivo XAML tiene un texto visible escrito directamente.
+- [x] El artefacto «Acetato» y la copia del proyecto describen el bloque «Idioma», las reglas para escribir en inglés y la lista de palabras clave, y se actualizaron antes del código.
+- [x] La HU-39 está en `BACKLOG.md`, B3 está marcado en el plan de lanzamiento y `CLAUDE.md` tiene la regla nueva de idioma.
 
 ---
 
