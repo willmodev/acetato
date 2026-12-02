@@ -1233,6 +1233,43 @@ Escenario: Volver a verla
 ```
 **Notas técnicas:** Spec en [`specs/16-bienvenida-y-abrir-al-iniciar.md`](./specs/16-bienvenida-y-abrir-al-iniciar.md). `WelcomeGuide` (Application) y sección `welcome` de `settings.json` (`JsonWelcomeStore`); sin la sección cuenta como no vista. `Popup` bajo la barra (`WelcomeCardViewModel`) que la sigue al arrastrarla, plegarla o desplegarla (`PopupFollowBehavior`, que la reabre al pasar a un monitor con otra escala), a 10 px del borde de la barra (`PopupGapBehavior`) y que Recortar no captura (`PopupWindowStyleBehavior`). Si Acetato abrió escondido, la tarjeta espera a que se muestre la barra. Fuera de alcance: recorrido paso a paso y «Ver bienvenida» en la bandeja.
 
+#### HU-39 — Acetato en inglés
+- **Épica:** EP-03 · **Prioridad:** Should · **Estimación:** 5
+- **Narrativa:**
+  Como presentador que no habla español, quiero ver Acetato en inglés, para usarlo sin adivinar qué hace cada botón.
+
+**Criterios de aceptación**
+```
+Escenario: Como Windows
+  Dado que nunca toqué el bloque «Idioma»
+  Cuando abro Acetato con Windows en español
+  Entonces sale en español
+  Y con Windows en inglés u otro idioma que no sea español, sale en inglés.
+
+Escenario: Cambiar al instante
+  Dado que Ajustes está abierto
+  Cuando toco «English»
+  Entonces Ajustes, los textos de la barra, el menú del ícono junto al reloj y la tarjeta de bienvenida abierta cambian a inglés sin cerrarse
+  Y los atajos se leen con nombres de teclas en inglés, como «Ctrl+Shift+Backspace».
+
+Escenario: Se recuerda
+  Dado que elegí «English»
+  Cuando reinicio Acetato
+  Entonces sigue en inglés.
+
+Escenario: Quien ya usaba Acetato
+  Dado un settings.json de antes de esta versión, o con un valor raro en «language»
+  Cuando abro Acetato
+  Entonces cuenta como «Como Windows».
+
+Escenario: Avisos y reporte
+  Dado que Acetato está en inglés
+  Cuando sale un aviso de Windows o pulso «Report a problem»
+  Entonces el aviso sale en inglés y el reporte se llama «Acetato-report-….zip»
+  Y el registro de errores y el diagnóstico de adentro siguen en español.
+```
+**Notas técnicas:** Spec en [`specs/17-acetato-en-ingles.md`](./specs/17-acetato-en-ingles.md). Textos en `Localization/Texts.resx` (español, idioma base) y `Texts.en.resx` (inglés) de Application, leídos por `TextCatalog`. `LanguageSettings` resuelve «Como Windows» con el idioma de pantalla de Windows (`WindowsSystemLanguage`, leído al arrancar) y guarda la elección en la sección `language` de `settings.json` (`JsonLanguageStore`: `system`, `es`, `en`). En XAML, `{loc:T Clave}` enlaza con `Translations`, que avisa a las pantallas al cambiar el idioma. Bloque «Idioma» arriba de Ajustes (`LanguageOptionViewModel`). Dos tests guardianes: cada clave en los dos archivos y ningún texto escrito a mano en el XAML. Fuera de alcance: otros idiomas, el README, la ficha de la Store y la web en inglés.
+
 ---
 
 ## Definition of Done (global)

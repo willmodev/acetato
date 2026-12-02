@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Textos de Acetato en español, el idioma base (HU-39). Texts.en.resx tiene las mismas
+  claves en inglés. Toda clave nueva va en los dos archivos: un test lo comprueba.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- General -->
+  <data name="App.Name" xml:space="preserve">
+    <value>Acetato</value>
+  </data>
+
+  <!-- Menú del ícono junto al reloj -->
+  <data name="Tray.Activate" xml:space="preserve">
+    <value>Activar dibujo</value>
+  </data>
+  <data name="Tray.Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Tray.Exit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+
+  <!-- Ventana Ajustes -->
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Settings.Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Settings.ResetAll" xml:space="preserve">
+    <value>Restaurar todo</value>
+  </data>
+  <data name="Settings.ResetAllQuestion" xml:space="preserve">
+    <value>Restaurar todos los atajos</value>
+  </data>
+  <data name="Settings.Reset" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="Settings.Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Settings.Startup" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Settings.StartWithWindows" xml:space="preserve">
+    <value>Abrir al iniciar Windows</value>
+  </data>
+  <data name="Settings.StartupHint" xml:space="preserve">
+    <value>Se queda escondido junto al reloj</value>
+  </data>
+  <data name="Settings.StartupRefused" xml:space="preserve">
+    <value>No se pudo cambiar</value>
+  </data>
+  <data name="Settings.Drawing" xml:space="preserve">
+    <value>Dibujo</value>
+  </data>
+  <data name="Settings.InkPairs" xml:space="preserve">
+    <value>Tintas degradadas</value>
+  </data>
+  <data name="Settings.InkPairsHint" xml:space="preserve">
+    <value>Cada tinta pasa a un tono vecino</value>
+  </data>
+  <data name="Settings.FreeResize" xml:space="preserve">
+    <value>Transformación libre</value>
+  </data>
+  <data name="Settings.FreeResizeHint" xml:space="preserve">
+    <value>Estira según el tirador. Apagada, crece parejo</value>
+  </data>
+  <data name="Settings.AlwaysOn" xml:space="preserve">
+    <value>Siempre activos</value>
+  </data>
+  <data name="Settings.WhileDrawing" xml:space="preserve">
+    <value>Solo al dibujar</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="Settings.CopyVersion" xml:space="preserve">
+    <value>Copiar versión</value>
+  </data>
+  <data name="Settings.ReportProblem" xml:space="preserve">
+    <value>Reportar problema</value>
+  </data>
+  <data name="Settings.ReportHint" xml:space="preserve">
+    <value>Crea un .zip en el escritorio para enviarlo a soporte</value>
+  </data>
+  <data name="Settings.ReportSaved" xml:space="preserve">
+    <value>Reporte guardado en el escritorio</value>
+  </data>
+  <data name="Settings.ReportFailed" xml:space="preserve">
+    <value>No se pudo crear el reporte</value>
+  </data>
+  <data name="Settings.ShowWelcome" xml:space="preserve">
+    <value>Ver bienvenida</value>
+  </data>
+
+  <!-- Filas de atajos en Ajustes -->
+  <data name="Hotkey.Remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="Hotkey.Replace" xml:space="preserve">
+    <value>Reemplazar</value>
+  </data>
+  <data name="Hotkey.Unavailable" xml:space="preserve">
+    <value>No disponible</value>
+  </data>
+  <data name="Hotkey.NoChord" xml:space="preserve">
+    <value>Sin atajo</value>
+  </data>
+  <data name="Hotkey.Capturing" xml:space="preserve">
+    <value>Pulsa la combinación…</value>
+  </data>
+  <data name="Hotkey.UnsupportedKey" xml:space="preserve">
+    <value>Tecla no admitida</value>
+  </data>
+  <data name="Hotkey.TakenByOtherApp" xml:space="preserve">
+    <value>En uso por otra aplicación</value>
+  </data>
+  <data name="Hotkey.MissingModifier" xml:space="preserve">
+    <value>Usa Ctrl, Alt o Win</value>
+  </data>
+  <data name="Hotkey.ShiftOnly" xml:space="preserve">
+    <value>Mayús necesita otro modificador</value>
+  </data>
+  <data name="Hotkey.ReservedBySystem" xml:space="preserve">
+    <value>Reservado por Windows</value>
+  </data>
+  <data name="Hotkey.TakenBy" xml:space="preserve">
+    <value>Ya la usa {0}</value>
+  </data>
+
+  <!-- Nombre de cada acción con atajo (las claves siguen los nombres de HotkeyAction) -->
+  <data name="Action.Toggle" xml:space="preserve">
+    <value>Mostrar/ocultar</value>
+  </data>
+  <data name="Action.DrawingModeToggle" xml:space="preserve">
+    <value>Modo dibujo</value>
+  </data>
+  <data name="Action.ToggleToolbarCollapsed" xml:space="preserve">
+    <value>Plegar barra</value>
+  </data>
+  <data name="Action.ColorRed" xml:space="preserve">
+    <value>Tinta roja</value>
+  </data>
+  <data name="Action.ColorBlue" xml:space="preserve">
+    <value>Tinta azul</value>
+  </data>
+  <data name="Action.ColorYellow" xml:space="preserve">
+    <value>Tinta amarilla</value>
+  </data>
+  <data name="Action.ColorGreen" xml:space="preserve">
+    <value>Tinta verde</value>
+  </data>
+  <data name="Action.ColorWhite" xml:space="preserve">
+    <value>Tinta blanca</value>
+  </data>
+  <data name="Action.ColorBlack" xml:space="preserve">
+    <value>Tinta negra</value>
+  </data>
+  <data name="Action.ColorGradient" xml:space="preserve">
+    <value>Degradado</value>
+  </data>
+  <data name="Action.Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Action.Clear" xml:space="preserve">
+    <value>Limpiar todo</value>
+  </data>
+  <data name="Action.CycleTool" xml:space="preserve">
+    <value>Siguiente herramienta</value>
+  </data>
+  <data name="Action.SelectMoveTool" xml:space="preserve">
+    <value>Mover</value>
+  </data>
+  <data name="Action.SelectPencilTool" xml:space="preserve">
+    <value>Lápiz</value>
+  </data>
+  <data name="Action.SelectHighlighterTool" xml:space="preserve">
+    <value>Resaltador</value>
+  </data>
+  <data name="Action.SelectLaserTool" xml:space="preserve">
+    <value>Láser</value>
+  </data>
+  <data name="Action.SelectEraserTool" xml:space="preserve">
+    <value>Borrador</value>
+  </data>
+  <data name="Action.SelectLineTool" xml:space="preserve">
+    <value>Línea</value>
+  </data>
+  <data name="Action.SelectArrowTool" xml:space="preserve">
+    <value>Flecha</value>
+  </data>
+  <data name="Action.SelectRectangleTool" xml:space="preserve">
+    <value>Rectángulo</value>
+  </data>
+  <data name="Action.SelectEllipseTool" xml:space="preserve">
+    <value>Elipse</value>
+  </data>
+  <data name="Action.SelectTextTool" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Action.ThicknessUp" xml:space="preserve">
+    <value>Más grueso</value>
+  </data>
+  <data name="Action.ThicknessDown" xml:space="preserve">
+    <value>Más fino</value>
+  </data>
+  <data name="Action.Capture" xml:space="preserve">
+    <value>Recortar</value>
+  </data>
+  <data name="Action.CycleWhiteboard" xml:space="preserve">
+    <value>Pizarra</value>
+  </data>
+  <data name="Action.EnterPointerMode" xml:space="preserve">
+    <value>Puntero</value>
+  </data>
+  <data name="Action.DeleteSelection" xml:space="preserve">
+    <value>Borrar selección</value>
+  </data>
+
+  <!-- Tooltips de la barra -->
+  <data name="Toolbar.MoveBar" xml:space="preserve">
+    <value>Mover barra</value>
+  </data>
+  <data name="Toolbar.HideBar" xml:space="preserve">
+    <value>Ocultar barra</value>
+  </data>
+  <data name="Toolbar.ShowBar" xml:space="preserve">
+    <value>Mostrar barra</value>
+  </data>
+  <data name="Toolbar.Pointer" xml:space="preserve">
+    <value>Puntero</value>
+  </data>
+  <data name="Toolbar.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Toolbar.Thickness" xml:space="preserve">
+    <value>Grosor</value>
+  </data>
+  <data name="Toolbar.Undo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="Toolbar.Clear" xml:space="preserve">
+    <value>Limpiar todo</value>
+  </data>
+  <data name="Toolbar.Capture" xml:space="preserve">
+    <value>Recortar</value>
+  </data>
+  <data name="Toolbar.Whiteboard" xml:space="preserve">
+    <value>Pizarra</value>
+  </data>
+  <data name="Toolbar.Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="Toolbar.Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+
+  <!-- Herramientas de la barra -->
+  <data name="Tool.Move" xml:space="preserve">
+    <value>Mover</value>
+  </data>
+  <data name="Tool.Pencil" xml:space="preserve">
+    <value>Lápiz</value>
+  </data>
+  <data name="Tool.Highlighter" xml:space="preserve">
+    <value>Resaltador</value>
+  </data>
+  <data name="Tool.Laser" xml:space="preserve">
+    <value>Láser</value>
+  </data>
+  <data name="Tool.Eraser" xml:space="preserve">
+    <value>Borrador</value>
+  </data>
+  <data name="Tool.Line" xml:space="preserve">
+    <value>Línea</value>
+  </data>
+  <data name="Tool.Arrow" xml:space="preserve">
+    <value>Flecha</value>
+  </data>
+  <data name="Tool.Rectangle" xml:space="preserve">
+    <value>Rectángulo</value>
+  </data>
+  <data name="Tool.Ellipse" xml:space="preserve">
+    <value>Elipse</value>
+  </data>
+  <data name="Tool.Text" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+
+  <!-- Tarjeta de bienvenida -->
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Te damos la bienvenida a Acetato</value>
+  </data>
+  <data name="Welcome.Toggle" xml:space="preserve">
+    <value>Mostrar u ocultar</value>
+  </data>
+  <data name="Welcome.Pointer" xml:space="preserve">
+    <value>Volver a usar la pantalla</value>
+  </data>
+  <data name="Welcome.Collapse" xml:space="preserve">
+    <value>Plegar la barra</value>
+  </data>
+  <data name="Welcome.TrayNote" xml:space="preserve">
+    <value>Acetato sigue abierto junto al reloj, aunque no se vea.</value>
+  </data>
+  <data name="Welcome.SettingsNote" xml:space="preserve">
+    <value>Puedes cambiar los atajos en Ajustes.</value>
+  </data>
+  <data name="Welcome.Ok" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
+
+  <!-- Nombres de teclas que cambian con el idioma -->
+  <data name="Key.Shift" xml:space="preserve">
+    <value>Mayús</value>
+  </data>
+  <data name="Key.Space" xml:space="preserve">
+    <value>Espacio</value>
+  </data>
+  <data name="Key.Back" xml:space="preserve">
+    <value>Retroceso</value>
+  </data>
+  <data name="Key.Delete" xml:space="preserve">
+    <value>Supr</value>
+  </data>
+  <data name="Key.Home" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Key.End" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="Key.PageUp" xml:space="preserve">
+    <value>RePág</value>
+  </data>
+  <data name="Key.PageDown" xml:space="preserve">
+    <value>AvPág</value>
+  </data>
+
+  <!-- Avisos de Windows y mensaje de cierre -->
+  <data name="Error.RecoveredTitle" xml:space="preserve">
+    <value>Algo falló, pero Acetato sigue abierto</value>
+  </data>
+  <data name="Error.RecoveredHint" xml:space="preserve">
+    <value>Si se repite, usa Ajustes › Reportar problema</value>
+  </data>
+  <data name="Error.Fatal" xml:space="preserve">
+    <value>Acetato tuvo un problema y se va a cerrar. Se guardó un registro.</value>
+  </data>
+  <data name="Hotkey.ToastOneUnavailable" xml:space="preserve">
+    <value>1 atajo no está disponible</value>
+  </data>
+  <data name="Hotkey.ToastManyUnavailable" xml:space="preserve">
+    <value>{0} atajos no están disponibles</value>
+  </data>
+  <data name="Hotkey.ToastSettingsReset" xml:space="preserve">
+    <value>Ajustes dañados: se usan los atajos predeterminados</value>
+  </data>
+
+  <!-- Nombre del reporte para soporte (su contenido sigue en español) -->
+  <data name="Report.FilePrefix" xml:space="preserve">
+    <value>Acetato-reporte</value>
+  </data>
+
+  <!-- Bloque Idioma de Ajustes («Español» y «English» se escriben igual en los dos) -->
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings.LanguageSystem" xml:space="preserve">
+    <value>Como Windows</value>
+  </data>
+  <data name="Settings.LanguageSpanish" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Settings.LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+</root>

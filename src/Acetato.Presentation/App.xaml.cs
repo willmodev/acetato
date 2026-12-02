@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
+using Acetato.Application.Localization;
 using Acetato.Application.Overlay;
 using Acetato.Application.Session;
 using Acetato.Application.Startup;
@@ -11,12 +12,14 @@ using Acetato.Domain;
 using Acetato.Infrastructure.Capture;
 using Acetato.Infrastructure.Hotkeys;
 using Acetato.Infrastructure.Input;
+using Acetato.Infrastructure.Localization;
 using Acetato.Infrastructure.Monitors;
 using Acetato.Infrastructure.Overlay;
 using Acetato.Infrastructure.Settings;
 using Acetato.Infrastructure.Startup;
 using Acetato.Presentation.Diagnostics;
 using Acetato.Presentation.Lifetime;
+using Acetato.Presentation.Localization;
 using Acetato.Presentation.Overlay;
 using Acetato.Presentation.Settings;
 using Acetato.Presentation.ViewModels;
@@ -77,6 +80,10 @@ public partial class App : System.Windows.Application
     private void StartApplication(AppDiagnostics diagnostics)
     {
         _services = BuildServiceProvider(diagnostics);
+        // El idioma primero (HU-39): antes de cualquier pantalla, atajo o aviso de Windows.
+        var texts = _services.GetRequiredService<TextCatalog>();
+        Translations.Current.Attach(texts);
+        diagnostics.UseTexts(texts);
         // Como se cerró (HU-29): antes de la barra y de los atajos, que siguen la herramienta.
         _services.GetRequiredService<SessionMemory>().Start();
         InitializeToolbar();
@@ -229,11 +236,21 @@ public partial class App : System.Windows.Application
     {
         var services = new ServiceCollection();
         diagnostics.Register(services);
+        RegisterLanguage(services);
         RegisterDrawingAndScreenClip(services);
         RegisterInfrastructure(services);
         RegisterOverlay(services);
         services.AddSingleton<TrayViewModel>();
         return services.BuildServiceProvider();
+    }
+
+    // Idioma (HU-39): la elección guardada, el idioma de Windows y el catálogo de textos.
+    private static void RegisterLanguage(IServiceCollection services)
+    {
+        services.AddSingleton<ILanguageStore>(sp => new JsonLanguageStore(Logger<JsonLanguageStore>(sp)));
+        services.AddSingleton<ISystemLanguage, WindowsSystemLanguage>();
+        services.AddSingleton<LanguageSettings>();
+        services.AddSingleton<TextCatalog>();
     }
 
     // Estado del trazo activo (HU-05/06) y recorte de pantalla de Windows (HU-23).
@@ -297,6 +314,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<IClipboardWriter, ClipboardWriter>();
         services.AddSingleton<SettingsAboutServices>();
         services.AddSingleton<SettingsDrawingServices>();
+        services.AddSingleton<SettingsGeneralServices>();
         services.AddSingleton<SettingsViewModelFactory>();
         services.AddSingleton<SettingsWindowLauncher>();
 

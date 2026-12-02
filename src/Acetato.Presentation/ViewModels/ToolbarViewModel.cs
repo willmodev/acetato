@@ -79,18 +79,18 @@ public sealed partial class ToolbarViewModel : ObservableObject, IDisposable
         Thicknesses = BuildThicknesses();
         var shortcuts = chrome.Shortcuts;
         Tools = BuildTools(shortcuts);
-        PointerHint = shortcuts.Hint("Puntero", HotkeyAction.EnterPointerMode);
-        MoveHint = shortcuts.Hint("Mover barra");
-        HideBarHint = shortcuts.Hint("Ocultar barra", HotkeyAction.ToggleToolbarCollapsed);
-        ShowBarHint = shortcuts.Hint("Mostrar barra", HotkeyAction.ToggleToolbarCollapsed);
-        ColorHint = shortcuts.Hint("Color");
-        ThicknessHint = shortcuts.Hint("Grosor");
-        UndoHint = shortcuts.Hint("Deshacer", HotkeyAction.Undo);
-        ClearHint = shortcuts.Hint("Limpiar todo", HotkeyAction.Clear);
-        CaptureHint = shortcuts.Hint("Recortar", HotkeyAction.Capture);
-        WhiteboardHint = shortcuts.Hint("Pizarra", HotkeyAction.CycleWhiteboard);
-        SettingsHint = shortcuts.Hint("Ajustes");
-        CloseHint = shortcuts.Hint("Cerrar", HotkeyAction.Toggle);
+        PointerHint = shortcuts.Hint("Toolbar.Pointer", HotkeyAction.EnterPointerMode);
+        MoveHint = shortcuts.Hint("Toolbar.MoveBar");
+        HideBarHint = shortcuts.Hint("Toolbar.HideBar", HotkeyAction.ToggleToolbarCollapsed);
+        ShowBarHint = shortcuts.Hint("Toolbar.ShowBar", HotkeyAction.ToggleToolbarCollapsed);
+        ColorHint = shortcuts.Hint("Toolbar.Color");
+        ThicknessHint = shortcuts.Hint("Toolbar.Thickness");
+        UndoHint = shortcuts.Hint("Toolbar.Undo", HotkeyAction.Undo);
+        ClearHint = shortcuts.Hint("Toolbar.Clear", HotkeyAction.Clear);
+        CaptureHint = shortcuts.Hint("Toolbar.Capture", HotkeyAction.Capture);
+        WhiteboardHint = shortcuts.Hint("Toolbar.Whiteboard", HotkeyAction.CycleWhiteboard);
+        SettingsHint = shortcuts.Hint("Toolbar.Settings");
+        CloseHint = shortcuts.Hint("Toolbar.Close", HotkeyAction.Toggle);
         _settings.Changed += OnSettingsChanged;
         _controller.StateChanged += OnOverlayStateChanged;
         _layout.Changed += OnLayoutChanged;
@@ -285,16 +285,16 @@ public sealed partial class ToolbarViewModel : ObservableObject, IDisposable
     // Puntero no es una herramienta (HU-24): es un botón aparte, antes de estas.
     private static List<ToolItem> BuildTools(ToolbarShortcuts shortcuts) =>
     [
-        new(ToolKind.Move, shortcuts.Hint("Mover", HotkeyAction.SelectMoveTool), Glyph("Icon.Move"), true),
-        new(ToolKind.Pencil, shortcuts.Hint("Lápiz", HotkeyAction.SelectPencilTool), Glyph("Icon.Pencil"), true),
-        new(ToolKind.Highlighter, shortcuts.Hint("Resaltador", HotkeyAction.SelectHighlighterTool), Glyph("Icon.Highlighter"), true),
-        new(ToolKind.Laser, shortcuts.Hint("Láser", HotkeyAction.SelectLaserTool), Glyph("Icon.Laser"), true),
-        new(ToolKind.Eraser, shortcuts.Hint("Borrador", HotkeyAction.SelectEraserTool), Glyph("Icon.Eraser"), true),
-        new(ToolKind.Line, shortcuts.Hint("Línea", HotkeyAction.SelectLineTool), Glyph("Icon.Line"), true),
-        new(ToolKind.Arrow, shortcuts.Hint("Flecha", HotkeyAction.SelectArrowTool), Glyph("Icon.Arrow"), true),
-        new(ToolKind.Rectangle, shortcuts.Hint("Rectángulo", HotkeyAction.SelectRectangleTool), Glyph("Icon.Rectangle"), true),
-        new(ToolKind.Ellipse, shortcuts.Hint("Elipse", HotkeyAction.SelectEllipseTool), Glyph("Icon.Ellipse"), true),
-        new(ToolKind.Text, shortcuts.Hint("Texto", HotkeyAction.SelectTextTool), Glyph("Icon.Text"), true),
+        new(ToolKind.Move, shortcuts.Hint("Tool.Move", HotkeyAction.SelectMoveTool), Glyph("Icon.Move"), true),
+        new(ToolKind.Pencil, shortcuts.Hint("Tool.Pencil", HotkeyAction.SelectPencilTool), Glyph("Icon.Pencil"), true),
+        new(ToolKind.Highlighter, shortcuts.Hint("Tool.Highlighter", HotkeyAction.SelectHighlighterTool), Glyph("Icon.Highlighter"), true),
+        new(ToolKind.Laser, shortcuts.Hint("Tool.Laser", HotkeyAction.SelectLaserTool), Glyph("Icon.Laser"), true),
+        new(ToolKind.Eraser, shortcuts.Hint("Tool.Eraser", HotkeyAction.SelectEraserTool), Glyph("Icon.Eraser"), true),
+        new(ToolKind.Line, shortcuts.Hint("Tool.Line", HotkeyAction.SelectLineTool), Glyph("Icon.Line"), true),
+        new(ToolKind.Arrow, shortcuts.Hint("Tool.Arrow", HotkeyAction.SelectArrowTool), Glyph("Icon.Arrow"), true),
+        new(ToolKind.Rectangle, shortcuts.Hint("Tool.Rectangle", HotkeyAction.SelectRectangleTool), Glyph("Icon.Rectangle"), true),
+        new(ToolKind.Ellipse, shortcuts.Hint("Tool.Ellipse", HotkeyAction.SelectEllipseTool), Glyph("Icon.Ellipse"), true),
+        new(ToolKind.Text, shortcuts.Hint("Tool.Text", HotkeyAction.SelectTextTool), Glyph("Icon.Text"), true),
     ];
 
     // Resuelve la geometría del icono desde los recursos (igual que las tintas).

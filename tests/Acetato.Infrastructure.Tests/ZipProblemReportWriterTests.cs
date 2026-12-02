@@ -2,6 +2,7 @@ using System.IO;
 using System.IO.Compression;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Diagnostics;
+using Acetato.Application.Localization;
 using Acetato.Domain;
 using Acetato.Infrastructure.Diagnostics;
 using FluentAssertions;
@@ -44,6 +45,16 @@ public sealed class ZipProblemReportWriterTests : IDisposable
     // Así se ven los nombres reales del equipo dentro de un registro.
     private static string PersonalLine =>
         $@"C:\Users\{Environment.UserName}\AppData\Local\Acetato en {Environment.MachineName}";
+
+    [Fact]
+    public async Task In_english_the_file_is_named_report_and_its_content_stays_in_spanish()
+    {
+        var result = await CreateWriter(DesktopDirectory, LanguageChoice.English).CreateAsync(CancellationToken.None);
+
+        result.Succeeded.Should().BeTrue();
+        Path.GetFileName(result.FilePath).Should().MatchRegex(@"^Acetato-report-\d{8}-\d{4}\.zip$");
+        ReadZip(result.FilePath!).Should().ContainKey("sistema.txt");
+    }
 
     [Fact]
     public async Task Creates_the_zip_on_the_desktop_with_logs_settings_and_system()
@@ -143,5 +154,18 @@ public sealed class ZipProblemReportWriterTests : IDisposable
     }
 
     private ZipProblemReportWriter CreateWriter(string desktop) =>
-        new(new ProblemReportSources(LogsDirectory, SettingsDirectory, desktop), _appInfo, _monitors, _revealer, _log);
+        CreateWriter(desktop, LanguageChoice.Spanish);
+
+    private ZipProblemReportWriter CreateWriter(string desktop, LanguageChoice language)
+    {
+        var store = Substitute.For<ILanguageStore>();
+        store.Load().Returns(language);
+        var texts = new TextCatalog(new LanguageSettings(store, Substitute.For<ISystemLanguage>()));
+        return new(
+            new ProblemReportSources(LogsDirectory, SettingsDirectory, desktop),
+            new SystemInfoSources(_appInfo, _monitors),
+            texts,
+            _revealer,
+            _log);
+    }
 }

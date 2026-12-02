@@ -1,5 +1,6 @@
 using Acetato.Application.Abstractions;
 using Acetato.Application.Hotkeys;
+using Acetato.Application.Localization;
 using Acetato.Domain;
 using Acetato.Presentation.ViewModels;
 using FluentAssertions;
@@ -18,9 +19,10 @@ public sealed class WelcomeCardViewModelTests : IDisposable
 
     private readonly HotkeyCoordinator _coordinator = TestCoordinators.Started();
     private readonly IOverlayController _controller = Substitute.For<IOverlayController>();
+    private readonly LanguageSettings _language = TestLanguage.Create();
     private readonly ToolbarShortcuts _shortcuts;
 
-    public WelcomeCardViewModelTests() => _shortcuts = new ToolbarShortcuts(_coordinator);
+    public WelcomeCardViewModelTests() => _shortcuts = new ToolbarShortcuts(_coordinator, new TextCatalog(_language));
 
     private WelcomeCardViewModel Create(bool barVisible, bool seen = false)
     {
@@ -43,6 +45,24 @@ public sealed class WelcomeCardViewModelTests : IDisposable
             ("Ctrl+Alt+D", "Mostrar u ocultar"),
             ("Esc", "Volver a usar la pantalla"),
             ("Ctrl+Alt+H", "Plegar la barra"));
+    }
+
+    [Fact]
+    public void Changing_the_language_updates_the_open_card()
+    {
+        using var card = Create(barVisible: true);
+        _coordinator.Remove(HotkeyAction.ToggleToolbarCollapsed);
+        var changed = new List<string?>();
+        card.Rows[0].PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        _language.Select(LanguageChoice.English);
+
+        card.Rows.Select(row => (row.Key, row.Label)).Should().Equal(
+            ("Ctrl+Alt+D", "Show or hide"),
+            ("Esc", "Use the screen again"),
+            ("No shortcut", "Collapse the toolbar"));
+        changed.Should().Contain(nameof(WelcomeShortcutRow.Label));
+        card.IsOpen.Should().BeTrue();
     }
 
     [Fact]

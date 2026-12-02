@@ -34,9 +34,9 @@ public sealed partial class WelcomeCardViewModel : ObservableObject, IDisposable
         WindowStyler = windowStyler;
         Rows =
         [
-            new WelcomeShortcutRow(shortcuts.Hint("Mostrar u ocultar", HotkeyAction.Toggle)),
-            new WelcomeShortcutRow(shortcuts.Hint("Volver a usar la pantalla", HotkeyAction.EnterPointerMode)),
-            new WelcomeShortcutRow(shortcuts.Hint("Plegar la barra", HotkeyAction.ToggleToolbarCollapsed)),
+            new WelcomeShortcutRow(shortcuts.Texts, shortcuts.Hint("Welcome.Toggle", HotkeyAction.Toggle)),
+            new WelcomeShortcutRow(shortcuts.Texts, shortcuts.Hint("Welcome.Pointer", HotkeyAction.EnterPointerMode)),
+            new WelcomeShortcutRow(shortcuts.Texts, shortcuts.Hint("Welcome.Collapse", HotkeyAction.ToggleToolbarCollapsed)),
         ];
         _guide.Changed += OnGuideChanged;
         _controller.StateChanged += OnOverlayStateChanged;

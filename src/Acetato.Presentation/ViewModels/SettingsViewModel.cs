@@ -2,6 +2,7 @@ using System.ComponentModel;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
+using Acetato.Application.Localization;
 using Acetato.Presentation.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -9,28 +10,31 @@ using CommunityToolkit.Mvvm.Input;
 namespace Acetato.Presentation.ViewModels;
 
 /// <summary>
-/// ViewModel de la ventana Ajustes (HU-21): los bloques «Inicio» (HU-37) y «Dibujo» (HU-27), los atajos,
+/// ViewModel de la ventana Ajustes (HU-21): los bloques «Idioma» (HU-39), «Inicio» (HU-37) y «Dibujo» (HU-27), los atajos,
 /// en dos bloques: «Siempre activos» y «Solo al dibujar», y «Acerca de» (HU-33). Solo una
 /// fila captura a la vez (<see cref="CapturingRow"/>, que recibe las teclas). Escucha
-/// al coordinador para refrescar las filas; se desecha al cerrar la ventana para
-/// no dejar suscripciones vivas ni los atajos en pausa.
+/// al coordinador para refrescar las filas y al catálogo de textos para rehacerlos al
+/// cambiar el idioma (HU-39); se desecha al cerrar la ventana para no dejar
+/// suscripciones vivas ni los atajos en pausa.
 /// </summary>
 internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
 {
-    /// <summary>Pista de «Reportar problema» antes de usarlo.</summary>
-    public const string ReportHint = "Crea un .zip en el escritorio para enviarlo a soporte";
+    /// <summary>Clave de la pista de «Reportar problema» antes de usarlo.</summary>
+    public const string ReportHint = "Settings.ReportHint";
 
-    /// <summary>Pista cuando el reporte quedó guardado.</summary>
-    public const string ReportSaved = "Reporte guardado en el escritorio";
+    /// <summary>Clave de la pista cuando el reporte quedó guardado.</summary>
+    public const string ReportSaved = "Settings.ReportSaved";
 
-    /// <summary>Pista cuando el reporte no se pudo crear.</summary>
-    public const string ReportFailed = "No se pudo crear el reporte";
+    /// <summary>Clave de la pista cuando el reporte no se pudo crear.</summary>
+    public const string ReportFailed = "Settings.ReportFailed";
 
     private readonly HotkeyCoordinator _coordinator;
     private readonly List<HotkeyRowViewModel> _rows;
     private readonly IDrawingSettings _drawing;
     private readonly IDrawingPreferencesStore _preferences;
     private readonly SettingsAboutServices _about;
+    private readonly TextCatalog _texts;
+    private string _reportStatusKey = ReportHint;
 
     /// <summary>Fila que está capturando una combinación; <c>null</c> si ninguna.</summary>
     [ObservableProperty]
@@ -40,29 +44,29 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _isConfirmingResetAll;
 
-    /// <summary>Pista bajo «Reportar problema»: qué hace o cómo terminó (HU-33).</summary>
-    [ObservableProperty]
-    private string _reportStatus = ReportHint;
-
     public SettingsViewModel(
         HotkeyCoordinator coordinator,
         IWindowDragHandler dragHandler,
         SettingsDrawingServices drawing,
-        IStartupRegistration startup,
+        SettingsGeneralServices general,
         SettingsAboutServices about)
     {
         ArgumentNullException.ThrowIfNull(drawing);
+        ArgumentNullException.ThrowIfNull(general);
         ArgumentNullException.ThrowIfNull(about);
         _coordinator = coordinator;
         _drawing = drawing.Settings;
         _preferences = drawing.Preferences;
         _about = about;
-        Startup = new StartupOptionViewModel(startup);
+        _texts = general.Texts;
+        Language = new LanguageOptionViewModel(general.Language);
+        Startup = new StartupOptionViewModel(general.Startup, _texts);
         DragHandler = dragHandler;
-        _rows = [.. HotkeyCatalog.All.Select(definition => new HotkeyRowViewModel(definition.Action, coordinator))];
+        _rows = [.. HotkeyCatalog.All.Select(definition => new HotkeyRowViewModel(definition.Action, coordinator, _texts))];
         AlwaysRows = RowsOf(HotkeyScope.Always);
         DrawingRows = RowsOf(HotkeyScope.DrawingMode);
         _coordinator.Changed += OnCoordinatorChanged;
+        _texts.Changed += OnLanguageChanged;
         foreach (var row in _rows)
         {
             row.PropertyChanged += OnRowPropertyChanged;
@@ -74,6 +78,9 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     /// <summary>Inicia el arrastre nativo de la ventana desde el título.</summary>
     public IWindowDragHandler DragHandler { get; }
+
+    /// <summary>Bloque «Idioma»: Como Windows, Español o English (HU-39).</summary>
+    public LanguageOptionViewModel Language { get; }
 
     /// <summary>Bloque «Inicio»: abrir al iniciar Windows (HU-37).</summary>
     public StartupOptionViewModel Startup { get; }
@@ -124,6 +131,9 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
     /// <summary>Filas del bloque «Solo al dibujar».</summary>
     public IReadOnlyList<HotkeyRowViewModel> DrawingRows { get; }
 
+    /// <summary>Pista bajo «Reportar problema»: qué hace o cómo terminó (HU-33).</summary>
+    public string ReportStatus => _texts.Get(_reportStatusKey);
+
     /// <summary>«Acetato 0.9.0»: la versión de pantalla, sin el código del commit (HU-33).</summary>
     public string VersionText => $"Acetato {_about.AppInfo.Version.Display}";
 
@@ -132,6 +142,7 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         CapturingRow?.CancelCaptureCommand.Execute(null);
         _coordinator.Changed -= OnCoordinatorChanged;
+        _texts.Changed -= OnLanguageChanged;
         foreach (var row in _rows)
         {
             row.PropertyChanged -= OnRowPropertyChanged;
@@ -173,7 +184,8 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         // Vuelve al hilo de la interfaz: la pista está enlazada a la ventana.
         var result = await _about.Reports.CreateAsync(cancellationToken).ConfigureAwait(true);
-        ReportStatus = result.Succeeded ? ReportSaved : ReportFailed;
+        _reportStatusKey = result.Succeeded ? ReportSaved : ReportFailed;
+        OnPropertyChanged(nameof(ReportStatus));
     }
 
     /// <summary>
@@ -196,6 +208,14 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
         {
             row.Refresh();
         }
+    }
+
+    // Idioma nuevo (HU-39): los textos armados en código se rehacen; los del XAML lo hacen solos.
+    private void OnLanguageChanged(object? sender, EventArgs e)
+    {
+        OnCoordinatorChanged(sender, e);
+        Startup.RefreshTexts();
+        OnPropertyChanged(nameof(ReportStatus));
     }
 
     // Una sola fila captura: al empezar otra, la anterior se cancela.

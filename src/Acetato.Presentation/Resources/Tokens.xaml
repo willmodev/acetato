@@ -114,6 +114,8 @@
     <CornerRadius x:Key="Radius.Button">10</CornerRadius>
     <CornerRadius x:Key="Radius.Popover">14</CornerRadius>
     <CornerRadius x:Key="Radius.Swatch">8</CornerRadius>
+    <!-- Opción de los botones pegados de Ajustes (HU-39); r-tight del design system. -->
+    <CornerRadius x:Key="Radius.Tight">5</CornerRadius>
     <!-- Píldora del interruptor de Ajustes: la mitad de su alto (HU-27). -->
     <CornerRadius x:Key="Radius.Switch">9</CornerRadius>
 

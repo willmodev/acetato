@@ -27,7 +27,7 @@ public sealed class HotkeyRowViewModelTests : IDisposable
         _store.Load().Returns(new HotkeySettingsLoad(HotkeyMap.Defaults, WasCorrupt: false));
         _coordinator = new HotkeyCoordinator(_hotkeys, _overlay, _store, Substitute.For<IHotkeyNotifier>());
         _coordinator.Start();
-        _undo = new HotkeyRowViewModel(HotkeyAction.Undo, _coordinator);
+        _undo = new HotkeyRowViewModel(HotkeyAction.Undo, _coordinator, TestLanguage.Catalog());
     }
 
     [Fact]

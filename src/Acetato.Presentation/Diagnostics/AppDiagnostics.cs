@@ -1,5 +1,6 @@
 using Acetato.Application.Abstractions;
 using Acetato.Application.Diagnostics;
+using Acetato.Application.Localization;
 using Acetato.Infrastructure.Diagnostics;
 using Acetato.Presentation.Lifetime;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,11 +20,18 @@ internal sealed partial class AppDiagnostics : IDisposable
     private readonly ILogger _logger;
     private readonly UnhandledErrorHandler _errors;
 
-    private AppDiagnostics(ILoggerFactory loggers, UnhandledErrorHandler errors)
+    // El catálogo de textos llega después (HU-39): hasta entonces los avisos salen en español.
+    private TextCatalog? _texts;
+
+    private AppDiagnostics(ILoggerFactory loggers)
     {
         _loggers = loggers;
         _logger = loggers.CreateLogger<App>();
-        _errors = errors;
+        _errors = new UnhandledErrorHandler(
+            loggers.CreateLogger<UnhandledErrorHandler>(),
+            new ErrorPolicy(TimeProvider.System),
+            new ToastErrorNotifier(loggers.CreateLogger<ToastErrorNotifier>(), () => _texts),
+            new FatalExit(loggers, () => _texts));
     }
 
     /// <summary>
@@ -32,15 +40,13 @@ internal sealed partial class AppDiagnostics : IDisposable
     /// </summary>
     public static AppDiagnostics Start(System.Windows.Application app)
     {
-        var loggers = SerilogSetup.Create(LogDirectory.Default);
-        var errors = new UnhandledErrorHandler(
-            loggers.CreateLogger<UnhandledErrorHandler>(),
-            new ErrorPolicy(TimeProvider.System),
-            new ToastErrorNotifier(loggers.CreateLogger<ToastErrorNotifier>()),
-            new FatalExit(loggers));
-        errors.Attach(app);
-        return new AppDiagnostics(loggers, errors);
+        var diagnostics = new AppDiagnostics(SerilogSetup.Create(LogDirectory.Default));
+        diagnostics._errors.Attach(app);
+        return diagnostics;
     }
+
+    /// <summary>Desde aquí, el aviso de error y el mensaje de cierre salen en el idioma vigente (HU-39).</summary>
+    public void UseTexts(TextCatalog texts) => _texts = texts;
 
     /// <summary>
     /// Registra en el contenedor la fábrica de registros, la versión de la app y el reporte
@@ -53,6 +59,7 @@ internal sealed partial class AppDiagnostics : IDisposable
         services.AddLogging();
         services.AddSingleton<IAppInfo>(new AssemblyAppInfo());
         services.AddSingleton(ProblemReportSources.Default);
+        services.AddSingleton<SystemInfoSources>();
         services.AddSingleton<IFileRevealer, ExplorerFileRevealer>();
         services.AddSingleton<IProblemReportWriter, ZipProblemReportWriter>();
     }

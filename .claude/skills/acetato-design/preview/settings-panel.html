@@ -31,6 +31,10 @@
   .switch--on { justify-content: flex-end; background: var(--accent-fill); border-color: var(--accent-ring); }
   .switch--on::after { background: var(--accent); }
   .tb--lead { justify-self: start; margin-left: calc(-1 * var(--s-2)); }
+  /* Botones pegados (Idioma, HU-39): la opción elegida lleva el acento, como el interruptor encendido. */
+  .seg { justify-self: start; display: inline-flex; padding: 2px; background: var(--chrome-solid-2); border: 1px solid var(--stroke-1); border-radius: var(--r-swatch); }
+  .seg-opt { height: 22px; display: inline-flex; align-items: center; padding: 0 var(--s-3); color: var(--fg-2); font-size: 11px; border-radius: var(--r-tight); }
+  .seg-opt--on { background: var(--accent-fill); color: var(--accent); }
   .foot { height: 48px; display: flex; align-items: center; justify-content: flex-end; padding: 0 14px 0 var(--s-5); }
 </style>
 </head>
@@ -40,6 +44,8 @@
     <div class="head"><span>Ajustes</span><button class="tool" title="Cerrar"><i data-lucide="x"></i></button></div>
     <div class="hr"></div>
     <div class="body">
+      <div class="blk">Idioma</div>
+      <div class="row row--switch"><span class="seg" role="radiogroup" aria-label="Idioma"><span class="seg-opt seg-opt--on" role="radio" aria-checked="true">Como Windows</span><span class="seg-opt" role="radio" aria-checked="false" lang="es">Español</span><span class="seg-opt" role="radio" aria-checked="false" lang="en">English</span></span></div>
       <div class="blk">Inicio</div>
       <div class="row row--switch"><span class="lbl">Abrir al iniciar Windows</span><span class="switch" role="switch" aria-checked="false" title="Abrir al iniciar Windows"></span><span class="hint">Se queda escondido junto al reloj</span></div>
       <div class="blk">Dibujo</div>

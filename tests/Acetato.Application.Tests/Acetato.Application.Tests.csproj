@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Acetato.Application.Tests</RootNamespace>
+    <!-- Los textos en inglés (HU-39) necesitan globalización real para encontrar la cultura «en». -->
+    <InvariantGlobalization>false</InvariantGlobalization>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>

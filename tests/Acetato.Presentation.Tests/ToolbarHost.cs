@@ -19,7 +19,7 @@ internal static class ToolbarHost
     public static T With<T>(Func<ToolbarContext, T> work)
     {
         using var coordinator = TestCoordinators.Started();
-        using var shortcuts = new ToolbarShortcuts(coordinator);
+        using var shortcuts = new ToolbarShortcuts(coordinator, TestLanguage.Catalog());
         var settings = new DrawingSettings();
         var surface = Substitute.For<IOverlaySurface>();
         var controller = new OverlayController(
@@ -49,7 +49,7 @@ internal static class ToolbarHost
                 coordinator,
                 dragHandler,
                 new SettingsDrawingServices(settings, Substitute.For<IDrawingPreferencesStore>()),
-                Substitute.For<IStartupRegistration>(),
+                TestGeneral.Services(),
                 TestAbout.Services()));
         var chrome = new ToolbarChrome(dragHandler, launcher, shortcuts, layout, whiteboard);
         using var welcome = TestWelcome.Card(controller, shortcuts);

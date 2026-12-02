@@ -4,6 +4,8 @@
     <!-- Mismo TFM que Infrastructure (interop Win32 + WinRT) -->
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <RootNamespace>Acetato.Infrastructure.Tests</RootNamespace>
+    <!-- Los textos en inglés (HU-39) necesitan globalización real para encontrar la cultura «en». -->
+    <InvariantGlobalization>false</InvariantGlobalization>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>

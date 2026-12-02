@@ -1,6 +1,6 @@
-using System.Globalization;
 using System.Runtime.InteropServices;
 using Acetato.Application.Abstractions;
+using Acetato.Application.Localization;
 using CommunityToolkit.WinUI.Notifications;
 using Microsoft.Extensions.Logging;
 
@@ -9,7 +9,8 @@ namespace Acetato.Infrastructure.Settings;
 /// <summary>
 /// Notificación de Windows con los problemas de atajos al arrancar (HU-21). Lleva
 /// el argumento <c>action=settings</c> y solo atiende ese argumento en el evento
-/// global de activación de CommunityToolkit. Si el aviso no sale, se anota (HU-32).
+/// global de activación de CommunityToolkit. Si el aviso no sale, se anota (HU-32). Sale
+/// en el idioma vigente (HU-39); uno que ya está en pantalla no cambia.
 /// </summary>
 public sealed partial class ToastHotkeyNotifier : IHotkeyNotifier, IDisposable
 {
@@ -17,10 +18,12 @@ public sealed partial class ToastHotkeyNotifier : IHotkeyNotifier, IDisposable
     private const string SettingsValue = "settings";
 
     private readonly ILogger _logger;
+    private readonly TextCatalog _texts;
 
-    public ToastHotkeyNotifier(ILogger<ToastHotkeyNotifier> logger)
+    public ToastHotkeyNotifier(ILogger<ToastHotkeyNotifier> logger, TextCatalog texts)
     {
         _logger = logger;
+        _texts = texts;
         ToastNotificationManagerCompat.OnActivated += OnToastActivated;
     }
 
@@ -52,21 +55,21 @@ public sealed partial class ToastHotkeyNotifier : IHotkeyNotifier, IDisposable
 
     public void Dispose() => ToastNotificationManagerCompat.OnActivated -= OnToastActivated;
 
-    private static List<string> Lines(int unavailableCount, bool settingsWereReset)
+    private List<string> Lines(int unavailableCount, bool settingsWereReset)
     {
         var lines = new List<string>(2);
         if (unavailableCount == 1)
         {
-            lines.Add("1 atajo no está disponible");
+            lines.Add(_texts.Get("Hotkey.ToastOneUnavailable"));
         }
         else if (unavailableCount > 1)
         {
-            lines.Add(string.Create(CultureInfo.InvariantCulture, $"{unavailableCount} atajos no están disponibles"));
+            lines.Add(_texts.Format("Hotkey.ToastManyUnavailable", unavailableCount));
         }
 
         if (settingsWereReset)
         {
-            lines.Add("Ajustes dañados: se usan los atajos predeterminados");
+            lines.Add(_texts.Get("Hotkey.ToastSettingsReset"));
         }
 
         return lines;

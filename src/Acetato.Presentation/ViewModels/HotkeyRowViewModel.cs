@@ -1,5 +1,6 @@
 using Acetato.Application.Abstractions;
 using Acetato.Application.Hotkeys;
+using Acetato.Application.Localization;
 using Acetato.Domain;
 using Acetato.Presentation.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -12,17 +13,22 @@ namespace Acetato.Presentation.ViewModels;
 /// y su edición. Al pulsar la combinación entra en captura (todos los atajos en
 /// pausa) hasta recibir una válida, <c>Esc</c> o un conflicto con otra acción,
 /// que ofrece Reemplazar. El <see cref="HotkeyCoordinator"/> es la única fuente
-/// de verdad; la fila solo refleja su estado.
+/// de verdad; la fila solo refleja su estado. Los textos salen del catálogo y
+/// <see cref="Refresh"/> los rehace en el idioma vigente (HU-39).
 /// </summary>
 internal sealed partial class HotkeyRowViewModel : ObservableObject
 {
     private readonly HotkeyCoordinator _coordinator;
+    private readonly TextCatalog _texts;
     private KeyChord? _pendingChord;
+
+    // Arma el mensaje en línea; se vuelve a llamar al cambiar el idioma.
+    private Func<string>? _messageText;
 
     /// <summary>Combinación actual en texto: «Ctrl+Z» o «Sin atajo».</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ChordText))]
-    private string _currentChordText = HotkeyMessages.NoChord;
+    private string _currentChordText = string.Empty;
 
     /// <summary>La fila espera una combinación.</summary>
     [ObservableProperty]
@@ -42,21 +48,16 @@ internal sealed partial class HotkeyRowViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowsUnavailable))]
     private bool _isUnavailable;
 
-    /// <summary>Error o conflicto en línea; <c>null</c> si no hay.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasMessage))]
-    [NotifyPropertyChangedFor(nameof(ShowsUnavailable))]
-    private string? _message;
-
     /// <summary>El conflicto es con otra acción: se ofrece Reemplazar.</summary>
     [ObservableProperty]
     private bool _canReplace;
 
-    public HotkeyRowViewModel(HotkeyAction action, HotkeyCoordinator coordinator)
+    public HotkeyRowViewModel(HotkeyAction action, HotkeyCoordinator coordinator, TextCatalog texts)
     {
+        ArgumentNullException.ThrowIfNull(texts);
         Action = action;
-        Label = HotkeyActionLabels.Of(action);
         _coordinator = coordinator;
+        _texts = texts;
         Refresh();
     }
 
@@ -64,26 +65,32 @@ internal sealed partial class HotkeyRowViewModel : ObservableObject
     public HotkeyAction Action { get; }
 
     /// <summary>Nombre de la acción: «Deshacer», «Tinta roja»…</summary>
-    public string Label { get; }
+    public string Label => HotkeyActionLabels.Of(Action, _texts);
 
     /// <summary>Texto de la combinación: la actual o «Pulsa la combinación…».</summary>
-    public string ChordText => IsCapturing ? HotkeyMessages.Capturing : CurrentChordText;
+    public string ChordText => IsCapturing ? _texts.Get(HotkeyMessages.Capturing) : CurrentChordText;
+
+    /// <summary>Error o conflicto en línea; <c>null</c> si no hay.</summary>
+    public string? Message => _messageText?.Invoke();
 
     /// <summary>Hay un mensaje que mostrar bajo la fila.</summary>
-    public bool HasMessage => Message is not null;
+    public bool HasMessage => _messageText is not null;
 
     /// <summary>Se muestra «No disponible» (un mensaje en curso tiene prioridad).</summary>
     public bool ShowsUnavailable => IsUnavailable && !HasMessage;
 
-    /// <summary>Relee el estado del coordinador.</summary>
+    /// <summary>Relee el estado del coordinador y rehace los textos en el idioma vigente.</summary>
     public void Refresh()
     {
         var map = _coordinator.Map;
         var chord = map.ChordOf(Action);
         HasChord = chord.HasValue;
-        CurrentChordText = chord is { } current ? KeyChordText.Format(current) : HotkeyMessages.NoChord;
+        CurrentChordText = chord is { } current ? KeyChordText.Format(current, _texts.Language) : _texts.Get(HotkeyMessages.NoChord);
         IsDefault = map.IsDefault(Action);
         IsUnavailable = _coordinator.Unavailable.Contains(Action);
+        OnPropertyChanged(nameof(Label));
+        OnPropertyChanged(nameof(ChordText));
+        OnPropertyChanged(nameof(Message));
     }
 
     /// <summary>Entra en captura: pausa todos los atajos y espera la combinación.</summary>
@@ -115,7 +122,7 @@ internal sealed partial class HotkeyRowViewModel : ObservableObject
 
         if (chord is not { } pressed)
         {
-            Message = HotkeyMessages.UnsupportedKey;
+            ShowMessage(() => _texts.Get(HotkeyMessages.UnsupportedKey));
             return;
         }
 
@@ -162,14 +169,14 @@ internal sealed partial class HotkeyRowViewModel : ObservableObject
         switch (result)
         {
             case ChordInvalid invalid:
-                Message = HotkeyMessages.Of(invalid.Error);
+                ShowMessage(() => _texts.Get(HotkeyMessages.Of(invalid.Error)));
                 break;
             case ChordTakenByOtherApp:
-                Message = HotkeyMessages.TakenByOtherApp;
+                ShowMessage(() => _texts.Get(HotkeyMessages.TakenByOtherApp));
                 break;
             case ChordTakenByAction taken:
                 EndCapture();
-                Message = HotkeyMessages.TakenBy(taken.Owner);
+                ShowMessage(() => HotkeyMessages.TakenBy(taken.Owner, _texts));
                 CanReplace = true;
                 _pendingChord = chord;
                 break;
@@ -193,8 +200,16 @@ internal sealed partial class HotkeyRowViewModel : ObservableObject
 
     private void ClearMessage()
     {
-        Message = null;
+        ShowMessage(null);
         CanReplace = false;
         _pendingChord = null;
+    }
+
+    private void ShowMessage(Func<string>? text)
+    {
+        _messageText = text;
+        OnPropertyChanged(nameof(Message));
+        OnPropertyChanged(nameof(HasMessage));
+        OnPropertyChanged(nameof(ShowsUnavailable));
     }
 }

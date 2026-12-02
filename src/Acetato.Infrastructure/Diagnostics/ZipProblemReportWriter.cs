@@ -6,17 +6,20 @@ using System.Security;
 using System.Text;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Diagnostics;
+using Acetato.Application.Localization;
 using Microsoft.Extensions.Logging;
 
 namespace Acetato.Infrastructure.Diagnostics;
 
 /// <summary>
-/// «Reportar problema» (HU-33): arma en el escritorio Acetato-reporte-AAAAMMDD-HHMM.zip con
+/// «Reportar problema» (HU-33): arma en el escritorio Acetato-reporte-AAAAMMDD-HHMM.zip (en
+/// inglés, Acetato-report-…, HU-39) con
 /// <c>logs/</c> (los registros que haya), <c>settings.json</c> y <c>sistema.txt</c>. Antes
 /// de guardar cambia en el contenido entero el nombre de usuario de Windows y el del equipo
 /// por <c>&lt;usuario&gt;</c> y <c>&lt;equipo&gt;</c>. Lee el registro del día aunque Serilog
 /// lo tenga abierto. Al terminar abre el Explorador con el archivo seleccionado. Nunca
-/// lanza: si falla, lo anota y devuelve <see cref="ProblemReportResult.Failed"/>.
+/// lanza: si falla, lo anota y devuelve <see cref="ProblemReportResult.Failed"/>. Solo el
+/// nombre del archivo sigue el idioma: lo de adentro lo lee soporte y sigue en español.
 /// </summary>
 public sealed partial class ZipProblemReportWriter : IProblemReportWriter
 {
@@ -39,21 +42,21 @@ public sealed partial class ZipProblemReportWriter : IProblemReportWriter
     ];
 
     private readonly ProblemReportSources _sources;
-    private readonly IAppInfo _appInfo;
-    private readonly IMonitorService _monitors;
+    private readonly SystemInfoSources _system;
+    private readonly TextCatalog _texts;
     private readonly IFileRevealer _revealer;
     private readonly ILogger _logger;
 
     public ZipProblemReportWriter(
         ProblemReportSources sources,
-        IAppInfo appInfo,
-        IMonitorService monitors,
+        SystemInfoSources system,
+        TextCatalog texts,
         IFileRevealer revealer,
         ILogger<ZipProblemReportWriter> logger)
     {
         _sources = sources;
-        _appInfo = appInfo;
-        _monitors = monitors;
+        _system = system;
+        _texts = texts;
         _revealer = revealer;
         _logger = logger;
     }
@@ -79,12 +82,12 @@ public sealed partial class ZipProblemReportWriter : IProblemReportWriter
         return new ProblemReportResult(Succeeded: true, path);
     }
 
-    private static string FileName(DateTimeOffset now) =>
-        $"Acetato-reporte-{now.ToString("yyyyMMdd-HHmm", CultureInfo.InvariantCulture)}.zip";
+    private string FileName(DateTimeOffset now) =>
+        $"{_texts.Get("Report.FilePrefix")}-{now.ToString("yyyyMMdd-HHmm", CultureInfo.InvariantCulture)}.zip";
 
     private void WriteZip(string path)
     {
-        string system = SystemInfoText.Build(_appInfo, _monitors);
+        string system = SystemInfoText.Build(_system.AppInfo, _system.Monitors);
         using var file = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
         using var zip = new ZipArchive(file, ZipArchiveMode.Create);
         foreach (string log in LogFiles())

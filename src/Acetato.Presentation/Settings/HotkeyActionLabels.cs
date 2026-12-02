@@ -1,46 +1,21 @@
 using Acetato.Application.Abstractions;
+using Acetato.Application.Localization;
 
 namespace Acetato.Presentation.Settings;
 
 /// <summary>
-/// Nombre en español de cada acción con atajo (HU-21), tal como se lista en
-/// Ajustes. Sentence case, sin punto final.
+/// Nombre de cada acción con atajo (HU-21), tal como se lista en Ajustes, en el idioma
+/// vigente (HU-39). La clave de cada una es «Action.» más el nombre de la acción.
 /// </summary>
 internal static class HotkeyActionLabels
 {
-    private static readonly Dictionary<HotkeyAction, string> Labels = new()
-    {
-        [HotkeyAction.Toggle] = "Mostrar/ocultar",
-        [HotkeyAction.DrawingModeToggle] = "Modo dibujo",
-        [HotkeyAction.ToggleToolbarCollapsed] = "Plegar barra",
-        [HotkeyAction.ColorRed] = "Tinta roja",
-        [HotkeyAction.ColorBlue] = "Tinta azul",
-        [HotkeyAction.ColorYellow] = "Tinta amarilla",
-        [HotkeyAction.ColorGreen] = "Tinta verde",
-        [HotkeyAction.ColorWhite] = "Tinta blanca",
-        [HotkeyAction.ColorBlack] = "Tinta negra",
-        [HotkeyAction.ColorGradient] = "Degradado",
-        [HotkeyAction.Undo] = "Deshacer",
-        [HotkeyAction.Clear] = "Limpiar todo",
-        [HotkeyAction.CycleTool] = "Siguiente herramienta",
-        [HotkeyAction.SelectMoveTool] = "Mover",
-        [HotkeyAction.SelectPencilTool] = "Lápiz",
-        [HotkeyAction.SelectHighlighterTool] = "Resaltador",
-        [HotkeyAction.SelectLaserTool] = "Láser",
-        [HotkeyAction.SelectEraserTool] = "Borrador",
-        [HotkeyAction.SelectLineTool] = "Línea",
-        [HotkeyAction.SelectArrowTool] = "Flecha",
-        [HotkeyAction.SelectRectangleTool] = "Rectángulo",
-        [HotkeyAction.SelectEllipseTool] = "Elipse",
-        [HotkeyAction.SelectTextTool] = "Texto",
-        [HotkeyAction.ThicknessUp] = "Más grueso",
-        [HotkeyAction.ThicknessDown] = "Más fino",
-        [HotkeyAction.Capture] = "Recortar",
-        [HotkeyAction.CycleWhiteboard] = "Pizarra",
-        [HotkeyAction.EnterPointerMode] = "Puntero",
-        [HotkeyAction.DeleteSelection] = "Borrar selección",
-    };
+    /// <summary>Clave del nombre de <paramref name="action"/> en los archivos de textos.</summary>
+    public static string KeyOf(HotkeyAction action) => $"Action.{action}";
 
-    /// <summary>Nombre de la acción.</summary>
-    public static string Of(HotkeyAction action) => Labels[action];
+    /// <summary>Nombre de la acción en el idioma de <paramref name="texts"/>.</summary>
+    public static string Of(HotkeyAction action, TextCatalog texts)
+    {
+        ArgumentNullException.ThrowIfNull(texts);
+        return texts.Get(KeyOf(action));
+    }
 }

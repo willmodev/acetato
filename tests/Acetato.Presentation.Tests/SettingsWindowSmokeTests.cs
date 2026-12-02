@@ -33,7 +33,7 @@ public sealed class SettingsWindowSmokeTests
     {
         var (texts, switches) = WpfTestHost.Run(() => WithContent(content => (
             VisualTree.Descendants<TextBlock>(content).Select(text => text.Text).ToList(),
-            VisualTree.Descendants<ToggleButton>(content).Count())));
+            VisualTree.Descendants<ToggleButton>(content).Count(toggle => toggle is not RadioButton))));
 
         texts.Should().ContainInOrder(
             "Inicio",
@@ -46,6 +46,21 @@ public sealed class SettingsWindowSmokeTests
             "Estira según el tirador. Apagada, crece parejo",
             "Siempre activos");
         switches.Should().Be(3);
+    }
+
+    [Fact]
+    public void Settings_window_starts_with_the_language_block_and_its_three_options()
+    {
+        var (texts, options) = WpfTestHost.Run(() => WithContent(content => (
+            VisualTree.Descendants<TextBlock>(content).Select(text => text.Text).ToList(),
+            VisualTree.Descendants<RadioButton>(content)
+                .Select(option => (option.Content as string, option.IsChecked == true))
+                .ToList())));
+
+        texts.Should().ContainInOrder("Idioma", "Inicio");
+        texts.IndexOf("Idioma").Should().BeLessThan(texts.IndexOf("Inicio"));
+        // Los Ajustes de prueba empiezan con «Español» elegido.
+        options.Should().Equal(("Como Windows", false), ("Español", true), ("English", false));
     }
 
     [Fact]
@@ -73,7 +88,7 @@ public sealed class SettingsWindowSmokeTests
             coordinator,
             Substitute.For<IWindowDragHandler>(),
             new SettingsDrawingServices(new DrawingSettings(), Substitute.For<IDrawingPreferencesStore>()),
-            Substitute.For<IStartupRegistration>(),
+            TestGeneral.Services(),
             TestAbout.Services());
         var window = new SettingsWindow();
 

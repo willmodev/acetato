@@ -24,7 +24,7 @@ public sealed class SettingsAboutTests : IDisposable
             _coordinator,
             Substitute.For<IWindowDragHandler>(),
             new SettingsDrawingServices(new DrawingSettings(), Substitute.For<IDrawingPreferencesStore>()),
-            Substitute.For<IStartupRegistration>(),
+            TestGeneral.Services(),
             TestAbout.Services(_clipboard, _reports, _welcome));
 
     [Fact]
