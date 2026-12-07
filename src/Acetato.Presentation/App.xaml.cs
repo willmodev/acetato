@@ -7,6 +7,7 @@ using Acetato.Application.Localization;
 using Acetato.Application.Overlay;
 using Acetato.Application.Session;
 using Acetato.Application.Startup;
+using Acetato.Application.Subscription;
 using Acetato.Application.Welcome;
 using Acetato.Domain;
 using Acetato.Infrastructure.Capture;
@@ -17,6 +18,7 @@ using Acetato.Infrastructure.Monitors;
 using Acetato.Infrastructure.Overlay;
 using Acetato.Infrastructure.Settings;
 using Acetato.Infrastructure.Startup;
+using Acetato.Infrastructure.Subscription;
 using Acetato.Presentation.Diagnostics;
 using Acetato.Presentation.Lifetime;
 using Acetato.Presentation.Localization;
@@ -237,6 +239,7 @@ public partial class App : System.Windows.Application
         var services = new ServiceCollection();
         diagnostics.Register(services);
         RegisterLanguage(services);
+        RegisterSubscription(services);
         RegisterDrawingAndScreenClip(services);
         RegisterInfrastructure(services);
         RegisterOverlay(services);
@@ -251,6 +254,20 @@ public partial class App : System.Windows.Application
         services.AddSingleton<ISystemLanguage, WindowsSystemLanguage>();
         services.AddSingleton<LanguageSettings>();
         services.AddSingleton<TextCatalog>();
+    }
+
+    // Suscripción (HU-40): la nota cifrada, el portero y quien responde. En la versión de
+    // desarrollo responde el interruptor --suscripcion=…; en la de la tienda, «activa»
+    // hasta que el SPEC 20 conecte la Microsoft Store.
+    private static void RegisterSubscription(IServiceCollection services)
+    {
+        services.AddSingleton<ISubscriptionCache>(sp => new ProtectedSubscriptionCache(Logger<ProtectedSubscriptionCache>(sp)));
+#if DEBUG
+        services.AddSingleton<ISubscriptionSource>(sp => new DevSubscriptionSource(Environment.GetCommandLineArgs(), sp.GetRequiredService<TimeProvider>()));
+#else
+        services.AddSingleton<ISubscriptionSource, InterimSubscriptionSource>();
+#endif
+        services.AddSingleton<SubscriptionGate>();
     }
 
     // Estado del trazo activo (HU-05/06) y recorte de pantalla de Windows (HU-23).
