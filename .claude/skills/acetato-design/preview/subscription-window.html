@@ -1,0 +1,59 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="preview.css">
+<link rel="stylesheet" href="toolbar.css">
+<style>
+  .stage { justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: var(--s-6); }
+  .case { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .case-label { font-size: 11px; color: var(--fg-2); }
+  /* Ventanita de suscripción (HU-40): la receta de Ajustes en pequeño, con el botón de la bienvenida. */
+  .sub { width: 360px; max-width: 100%; background: var(--chrome-solid); border: 1px solid var(--stroke-1); color: var(--fg-1); }
+  .head { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 var(--s-5); font-size: 12px; font-weight: 600; }
+  .hr { height: 1px; background: var(--stroke-2); }
+  .sub-body { padding: var(--s-4) var(--s-5) 0; }
+  .sub-text { margin: 0; font-size: 12px; line-height: 1.45; color: var(--fg-2); }
+  .sub-error { margin: var(--s-2) 0 0; font-size: 11px; color: var(--fg-1); }
+  .sub-foot { display: flex; justify-content: flex-end; align-items: center; gap: var(--s-1); padding: var(--s-4) var(--s-5); }
+  .tb { font-weight: 400; font-size: 11px; color: var(--fg-1); padding: 3px var(--s-2); border-radius: var(--r-swatch); }
+  .ok { padding: 5px var(--s-3); background: var(--hover); color: var(--fg-1); font-size: 12px; font-weight: 500; border-radius: var(--r-swatch); }
+  .is-off { color: var(--fg-3); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="case">
+    <div class="sub" role="dialog" aria-label="Prueba Acetato 7 días gratis">
+      <div class="head"><span>Prueba Acetato 7 días gratis</span><button class="tool" title="Cerrar"><i data-lucide="x"></i></button></div>
+      <div class="hr"></div>
+      <div class="sub-body"><p class="sub-text">La Microsoft Store pide una tarjeta y cobra al terminar la prueba, salvo que se cancele antes.</p></div>
+      <div class="sub-foot"><b class="tb">Ya tengo suscripción</b><span class="ok">Empezar prueba</span></div>
+    </div>
+    <span class="case-label">Lista</span>
+  </div>
+  <div class="case">
+    <div class="sub" role="dialog" aria-label="Prueba Acetato 7 días gratis">
+      <div class="head"><span>Prueba Acetato 7 días gratis</span><button class="tool" title="Cerrar"><i data-lucide="x"></i></button></div>
+      <div class="hr"></div>
+      <div class="sub-body"><p class="sub-text">La Microsoft Store pide una tarjeta y cobra al terminar la prueba, salvo que se cancele antes.</p></div>
+      <div class="sub-foot"><b class="tb is-off">Ya tengo suscripción</b><span class="ok is-off">Empezar prueba</span></div>
+    </div>
+    <span class="case-label">Comprobando</span>
+  </div>
+  <div class="case">
+    <div class="sub" role="dialog" aria-label="Prueba Acetato 7 días gratis">
+      <div class="head"><span>Prueba Acetato 7 días gratis</span><button class="tool" title="Cerrar"><i data-lucide="x"></i></button></div>
+      <div class="hr"></div>
+      <div class="sub-body"><p class="sub-text">La Microsoft Store pide una tarjeta y cobra al terminar la prueba, salvo que se cancele antes.</p><p class="sub-error" role="status">No se pudo comprobar. Revisa tu conexión</p></div>
+      <div class="sub-foot"><b class="tb">Ya tengo suscripción</b><span class="ok">Empezar prueba</span></div>
+    </div>
+    <span class="case-label">Sin respuesta</span>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
