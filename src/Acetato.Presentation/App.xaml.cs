@@ -14,6 +14,7 @@ using Acetato.Domain;
 using Acetato.Infrastructure.Capture;
 using Acetato.Infrastructure.Hotkeys;
 using Acetato.Infrastructure.Input;
+using Acetato.Infrastructure.Links;
 using Acetato.Infrastructure.Localization;
 using Acetato.Infrastructure.Monitors;
 using Acetato.Infrastructure.Overlay;
@@ -295,6 +296,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<ISubscriptionPrompt>(sp => sp.GetRequiredService<SubscriptionWindowLauncher>());
         services.AddSingleton<SubscriptionLock>();
         services.AddSingleton<DailySubscriptionCheck>();
+        services.AddSingleton<IWebLinkLauncher>(sp => new ShellWebLinkLauncher(Logger<ShellWebLinkLauncher>(sp)));
     }
 
     // Estado del trazo activo (HU-05/06) y recorte de pantalla de Windows (HU-23).

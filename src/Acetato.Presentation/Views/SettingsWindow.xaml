@@ -2,7 +2,7 @@
   Ventana Ajustes (HU-21). Ventana normal (no overlay): aparece en la barra de
   tareas y queda encima del overlay. Sin barra de título de Windows: título
   propio arrastrable con WindowDragBehavior y botón Cerrar. Bloques Idioma (HU-39), Inicio (HU-37) y Dibujo (HU-27),
-  la lista de atajos y Acerca de (HU-33, con Ver bienvenida de HU-38). Code-behind solo con InitializeComponent (MVVM estricto).
+  la lista de atajos, Suscripción (HU-40) y Acerca de (HU-33, con Ver bienvenida de HU-38). Code-behind solo con InitializeComponent (MVVM estricto).
 -->
 <Window x:Class="Acetato.Presentation.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -129,6 +129,18 @@
                 <TextBlock Style="{StaticResource SettingsCaption}" Text="{loc:T Settings.WhileDrawing}" />
                 <ItemsControl ItemsSource="{Binding DrawingRows}" ItemTemplate="{StaticResource HotkeyRowTemplate}"
                               Focusable="False" />
+
+                <!-- Suscripción (HU-40): el estado y «Administrar suscripción», antes de Acerca de. -->
+                <TextBlock Style="{StaticResource SettingsCaption}" Text="{loc:T Subscription.Heading}" />
+                <Grid MinHeight="30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource SettingsRowLabel}" Text="{Binding Subscription.State}" />
+                    <Button Grid.Column="1" Style="{StaticResource SettingsTextButton}"
+                            Content="{loc:T Subscription.Manage}" Command="{Binding Subscription.ManageCommand}" />
+                </Grid>
 
                 <!-- Acerca de (HU-33): versión y reporte para soporte, al final de la lista. -->
                 <TextBlock Style="{StaticResource SettingsCaption}" Text="{loc:T Settings.About}" />

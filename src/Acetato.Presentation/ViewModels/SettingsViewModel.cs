@@ -61,6 +61,7 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _texts = general.Texts;
         Language = new LanguageOptionViewModel(general.Language);
         Startup = new StartupOptionViewModel(general.Startup, _texts);
+        Subscription = new SubscriptionOptionViewModel(general.Subscription, _texts, general.Links);
         DragHandler = dragHandler;
         _rows = [.. HotkeyCatalog.All.Select(definition => new HotkeyRowViewModel(definition.Action, coordinator, _texts))];
         AlwaysRows = RowsOf(HotkeyScope.Always);
@@ -84,6 +85,9 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     /// <summary>Bloque «Inicio»: abrir al iniciar Windows (HU-37).</summary>
     public StartupOptionViewModel Startup { get; }
+
+    /// <summary>Bloque «Suscripción»: el estado y «Administrar suscripción» (HU-40).</summary>
+    public SubscriptionOptionViewModel Subscription { get; }
 
     /// <summary>
     /// Tintas degradadas (HU-27): se aplica al momento al estado de dibujo y se guarda.
@@ -143,6 +147,7 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
         CapturingRow?.CancelCaptureCommand.Execute(null);
         _coordinator.Changed -= OnCoordinatorChanged;
         _texts.Changed -= OnLanguageChanged;
+        Subscription.Dispose();
         foreach (var row in _rows)
         {
             row.PropertyChanged -= OnRowPropertyChanged;
@@ -215,6 +220,7 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         OnCoordinatorChanged(sender, e);
         Startup.RefreshTexts();
+        Subscription.RefreshTexts();
         OnPropertyChanged(nameof(ReportStatus));
     }
 

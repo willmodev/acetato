@@ -410,4 +410,26 @@
   <data name="Subscription.TrayItem" xml:space="preserve">
     <value>Suscripción de Acetato</value>
   </data>
+  <!-- Bloque Suscripción de Ajustes (HU-40). TrialDateFormat es el formato de la fecha, sin año -->
+  <data name="Subscription.Heading" xml:space="preserve">
+    <value>Suscripción</value>
+  </data>
+  <data name="Subscription.Manage" xml:space="preserve">
+    <value>Administrar suscripción</value>
+  </data>
+  <data name="Subscription.StateActive" xml:space="preserve">
+    <value>Activa</value>
+  </data>
+  <data name="Subscription.StateTrial" xml:space="preserve">
+    <value>Prueba</value>
+  </data>
+  <data name="Subscription.StateTrialEnds" xml:space="preserve">
+    <value>Prueba: termina el {0}</value>
+  </data>
+  <data name="Subscription.TrialDateFormat" xml:space="preserve">
+    <value>d 'de' MMMM</value>
+  </data>
+  <data name="Subscription.StateNone" xml:space="preserve">
+    <value>Sin suscripción</value>
+  </data>
 </root>
