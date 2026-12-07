@@ -1270,6 +1270,55 @@ Escenario: Avisos y reporte
 ```
 **Notas técnicas:** Spec en [`specs/17-acetato-en-ingles.md`](./specs/17-acetato-en-ingles.md). Textos en `Localization/Texts.resx` (español, idioma base) y `Texts.en.resx` (inglés) de Application, leídos por `TextCatalog`. `LanguageSettings` resuelve «Como Windows» con el idioma de pantalla de Windows (`WindowsSystemLanguage`, leído al arrancar) y guarda la elección en la sección `language` de `settings.json` (`JsonLanguageStore`: `system`, `es`, `en`). En XAML, `{loc:T Clave}` enlaza con `Translations`, que avisa a las pantallas al cambiar el idioma. Bloque «Idioma» arriba de Ajustes (`LanguageOptionViewModel`). Dos tests guardianes: cada clave en los dos archivos y ningún texto escrito a mano en el XAML. Fuera de alcance: otros idiomas, el README, la ficha de la Store y la web en inglés.
 
+#### HU-40 — Prueba de 7 días y suscripción
+- **Épica:** EP-03 · **Prioridad:** Must · **Estimación:** 8
+- **Narrativa:**
+  Como dueño de Acetato, quiero que solo funcione con una suscripción activa o en prueba, para que el producto se pague sin un servidor propio.
+
+**Criterios de aceptación**
+```
+Escenario: Sin suscripción
+  Dado que no tengo suscripción ni prueba
+  Cuando abro Acetato a mano
+  Entonces sale la ventanita «Prueba Acetato 7 días gratis» y no salen la capa ni la barra
+  Y cualquier atajo de Acetato abre la ventanita sin dibujar ni cambiar nada
+  Y el menú del ícono junto al reloj solo trae «Suscripción de Acetato» y «Salir».
+
+Escenario: Al iniciar Windows
+  Dado que no tengo suscripción y Acetato abre al iniciar Windows
+  Cuando inicio sesión
+  Entonces no sale nada en pantalla: solo el ícono junto al reloj.
+
+Escenario: Empezar la prueba
+  Dado que la ventanita está abierta
+  Cuando pulso «Empezar prueba»
+  Entonces aparecen la capa y la barra sin reiniciar Acetato
+  Y si nunca vi la bienvenida, sale justo después.
+
+Escenario: Sin respuesta
+  Dado que no se puede preguntar por la suscripción
+  Cuando pulso «Ya tengo suscripción»
+  Entonces la ventanita dice «No se pudo comprobar. Revisa tu conexión» y sigue abierta.
+
+Escenario: Sin internet
+  Dado que la última respuesta guardada tiene 7 días o menos
+  Cuando abro Acetato sin poder preguntar
+  Entonces funciona con esa respuesta
+  Y con una de más de 7 días, o fechada en el futuro, queda bloqueado.
+
+Escenario: Estado en Ajustes
+  Dado que estoy en prueba
+  Cuando abro Ajustes
+  Entonces el bloque «Suscripción» dice «Prueba: termina el …» con la fecha
+  Y «Administrar suscripción» abre la cuenta de Microsoft en el navegador.
+
+Escenario: Vence con Acetato abierto
+  Dado que la suscripción vence con Acetato abierto
+  Cuando llega la pregunta diaria
+  Entonces se esconden la capa y la barra en esa pregunta, nunca antes.
+```
+**Notas técnicas:** Spec en [`specs/18-prueba-y-suscripcion.md`](./specs/18-prueba-y-suscripcion.md). `SubscriptionGate` (Application) pregunta a `ISubscriptionSource` y guarda cada respuesta con su hora en `ISubscriptionCache`; sin respuesta usa la nota mientras `OfflineGrace` (Domain) diga que vale: 7 días y nunca fechada en el futuro. La nota va en `%AppData%\Acetato\subscription.dat`, cifrada con la llave del usuario de Windows (`ProtectedSubscriptionCache`). Quien responde: `DevSubscriptionSource` (`--suscripcion=prueba|activa|ninguna`, solo en la versión de desarrollo) o `InterimSubscriptionSource` (siempre «activa» en la versión de la tienda hasta el SPEC 20). En Presentation, `SubscriptionLock` decide qué se muestra al arrancar y frena atajos y menú; `DailySubscriptionCheck` pregunta cada 24 horas; `SubscriptionWindow` es la ventanita y `SubscriptionOptionViewModel` el bloque de Ajustes. Fuera de alcance: el paquete MSIX (SPEC 19), el cobro real de la Microsoft Store y el precio (SPEC 20), la prueba sin tarjeta, una versión gratis y el aviso del último día.
+
 ---
 
 ## Definition of Done (global)
