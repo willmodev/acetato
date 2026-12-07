@@ -24,6 +24,7 @@ using Acetato.Presentation.Lifetime;
 using Acetato.Presentation.Localization;
 using Acetato.Presentation.Overlay;
 using Acetato.Presentation.Settings;
+using Acetato.Presentation.Subscription;
 using Acetato.Presentation.ViewModels;
 using Acetato.Presentation.Views;
 using H.NotifyIcon;
@@ -211,6 +212,7 @@ public partial class App : System.Windows.Application
             {
                 "activate" => viewModel.ActivateDrawingCommand,
                 "settings" => viewModel.OpenSettingsCommand,
+                "subscription" => viewModel.OpenSubscriptionCommand,
                 "exit" => viewModel.ExitCommand,
                 _ => item.Command,
             };
@@ -268,6 +270,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<ISubscriptionSource, InterimSubscriptionSource>();
 #endif
         services.AddSingleton<SubscriptionGate>();
+        services.AddSingleton<SubscriptionWindowLauncher>();
     }
 
     // Estado del trazo activo (HU-05/06) y recorte de pantalla de Windows (HU-23).

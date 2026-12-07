@@ -1,0 +1,37 @@
+<!--
+  Ventanita de suscripción (HU-40): la receta de Ajustes en pequeño, con el botón de la
+  bienvenida para «Empezar prueba». Solo tokens vía StaticResource. Sin acento: no marca
+  nada elegido. Depende de Tokens.xaml, SettingsStyles.xaml y WelcomeStyles.xaml (merged
+  antes en App.xaml).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- La frase sobre el cobro: se lee, así que va en Fg.Resting. -->
+    <Style x:Key="SubscriptionText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Fg.Resting}" />
+        <Setter Property="FontSize" Value="{StaticResource Text.Tooltip}" />
+        <Setter Property="LineHeight" Value="17" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- «No se pudo comprobar»: no es un error del usuario, así que no va en Danger. -->
+    <Style x:Key="SubscriptionError" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Fg.Primary}" />
+        <Setter Property="FontSize" Value="{StaticResource Text.Label}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+
+    <!-- «Empezar prueba»: el botón de la bienvenida. Mientras se comprueba, Fg.Disabled y sin mano. -->
+    <Style x:Key="SubscriptionPrimaryButton" TargetType="Button" BasedOn="{StaticResource WelcomeButton}">
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource Fg.Disabled}" />
+                <Setter Property="Cursor" Value="Arrow" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

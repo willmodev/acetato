@@ -1,5 +1,6 @@
 using Acetato.Application.Abstractions;
 using Acetato.Presentation.Settings;
+using Acetato.Presentation.Subscription;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -16,11 +17,16 @@ public sealed partial class TrayViewModel : ObservableObject
 {
     private readonly IOverlayController _controller;
     private readonly SettingsWindowLauncher _settingsLauncher;
+    private readonly SubscriptionWindowLauncher _subscriptionLauncher;
 
-    public TrayViewModel(IOverlayController controller, SettingsWindowLauncher settingsLauncher)
+    public TrayViewModel(
+        IOverlayController controller,
+        SettingsWindowLauncher settingsLauncher,
+        SubscriptionWindowLauncher subscriptionLauncher)
     {
         _controller = controller;
         _settingsLauncher = settingsLauncher;
+        _subscriptionLauncher = subscriptionLauncher;
     }
 
     /// <summary>Muestra el overlay en modo dibujo (lo crea si estaba oculto).</summary>
@@ -40,6 +46,10 @@ public sealed partial class TrayViewModel : ObservableObject
     /// <summary>Abre la ventana Ajustes (HU-21).</summary>
     [RelayCommand]
     private void OpenSettings() => _settingsLauncher.Open();
+
+    /// <summary>Abre la ventanita de suscripción (HU-40).</summary>
+    [RelayCommand]
+    private void OpenSubscription() => _subscriptionLauncher.Open();
 
     /// <summary>Cierra la aplicación; App.OnExit libera los atajos globales.</summary>
     [RelayCommand]

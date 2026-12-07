@@ -388,4 +388,26 @@
   <data name="Settings.LanguageEnglish" xml:space="preserve">
     <value>English</value>
   </data>
+  <!-- Suscripción (HU-40): la ventanita y el menú del ícono junto al reloj -->
+  <data name="Subscription.Title" xml:space="preserve">
+    <value>Try Acetato free for 7 days</value>
+  </data>
+  <data name="Subscription.Body" xml:space="preserve">
+    <value>Microsoft Store asks for a card and charges when the trial ends, unless it's canceled first.</value>
+  </data>
+  <data name="Subscription.StartTrial" xml:space="preserve">
+    <value>Start trial</value>
+  </data>
+  <data name="Subscription.AlreadySubscribed" xml:space="preserve">
+    <value>I have a subscription</value>
+  </data>
+  <data name="Subscription.ConnectionError" xml:space="preserve">
+    <value>Couldn't verify. Check your connection</value>
+  </data>
+  <data name="Subscription.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Subscription.TrayItem" xml:space="preserve">
+    <value>Acetato subscription</value>
+  </data>
 </root>
