@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Drawing;
 using Acetato.Application.Hotkeys;
@@ -93,7 +94,7 @@ public partial class App : System.Windows.Application
         WireHotkeys();
         InitializeTrayIcon();
         RefreshStartupPath();
-        ShowOverlayUnlessBackground();
+        StartSubscription();
         WireActivationFromSecondCopy();
         diagnostics.LogStartup(_services);
     }
@@ -134,22 +135,13 @@ public partial class App : System.Windows.Application
         }
     }
 
-    // Arranque listo para dibujar (HU-24). Va al final: el coordinador ya sigue
-    // el estado del overlay y registra los atajos de dibujo al mostrarse. Abierta al
-    // iniciar Windows (HU-37) no muestra nada: Ctrl+Alt+D o la bandeja la muestran.
-    private void ShowOverlayUnlessBackground()
-    {
-        if (_launchMode == LaunchMode.Background)
-        {
-            return;
-        }
-
-        var controller = _services!.GetRequiredService<IOverlayController>();
-        if (!controller.IsVisible)
-        {
-            controller.Toggle(); // muestra el overlay y entra en modo dibujo
-        }
-    }
+    // Arranque listo para dibujar (HU-24), solo con suscripción (HU-40): primero se
+    // pregunta y luego se muestra la capa, o la ventanita si está bloqueado. Va al final:
+    // el coordinador ya sigue el estado del overlay y registra los atajos de dibujo al
+    // mostrarse. Abierta al iniciar Windows (HU-37) no muestra nada: Ctrl+Alt+D o la
+    // bandeja la muestran. Un fallo aquí lo anota el manejador de errores de tareas.
+    private void StartSubscription() =>
+        _ = _services!.GetRequiredService<SubscriptionLock>().StartAsync(_launchMode);
 
     // Asigna el DataContext de la barra (HU-10) fuera del contenedor para romper
     // el ciclo OverlayController → IToolbarSurface → ToolbarWindow → ToolbarViewModel
@@ -171,7 +163,8 @@ public partial class App : System.Windows.Application
         var broadcaster = services.GetRequiredService<OverlayBroadcaster>();
         var toolbarLayout = services.GetRequiredService<IToolbarLayout>();
         var whiteboard = services.GetRequiredService<IWhiteboard>();
-        _router = new HotkeyActionRouter(controller, broadcaster, toolbarLayout, whiteboard, Dispatcher);
+        var access = services.GetRequiredService<SubscriptionLock>();
+        _router = new HotkeyActionRouter(controller, broadcaster, new HotkeyRouterTargets(toolbarLayout, whiteboard, access), Dispatcher);
 
         _hotkeys = services.GetRequiredService<IGlobalHotkeyService>();
         _hotkeys.ActionRequested += _router.Handle;
@@ -181,11 +174,13 @@ public partial class App : System.Windows.Application
     }
 
     // Clic en el aviso de atajos (HU-21): llega en otro hilo, se abre Ajustes en el de UI.
+    // Sin suscripción (HU-40) abre la ventanita de suscripción.
     private void WireSettingsRequests(IServiceProvider services)
     {
         var launcher = services.GetRequiredService<SettingsWindowLauncher>();
+        var access = services.GetRequiredService<SubscriptionLock>();
         services.GetRequiredService<IHotkeyNotifier>().SettingsRequested +=
-            (_, _) => _ = Dispatcher.BeginInvoke(launcher.Open);
+            (_, _) => _ = Dispatcher.BeginInvoke(() => access.Run(launcher.Open));
     }
 
     // Crea el icono de bandeja (HU-08) y cablea sus comandos en código. No se
@@ -216,6 +211,27 @@ public partial class App : System.Windows.Application
                 "exit" => viewModel.ExitCommand,
                 _ => item.Command,
             };
+            BindVisibility(item, viewModel);
+        }
+    }
+
+    // Sin suscripción (HU-40) el menú solo trae «Suscripción de Acetato» y «Salir». El
+    // enlace lleva su origen propio: no usa el DataContext inestable del menú.
+    private static void BindVisibility(MenuItem item, TrayViewModel viewModel)
+    {
+        string? property = (item.Tag as string) switch
+        {
+            "activate" or "settings" => nameof(TrayViewModel.IsUnlocked),
+            "subscription" => nameof(TrayViewModel.IsLocked),
+            _ => null,
+        };
+        if (property is not null)
+        {
+            _ = item.SetBinding(UIElement.VisibilityProperty, new Binding(property)
+            {
+                Source = viewModel,
+                Converter = new BooleanToVisibilityConverter(),
+            });
         }
     }
 
@@ -271,6 +287,8 @@ public partial class App : System.Windows.Application
 #endif
         services.AddSingleton<SubscriptionGate>();
         services.AddSingleton<SubscriptionWindowLauncher>();
+        services.AddSingleton<ISubscriptionPrompt>(sp => sp.GetRequiredService<SubscriptionWindowLauncher>());
+        services.AddSingleton<SubscriptionLock>();
     }
 
     // Estado del trazo activo (HU-05/06) y recorte de pantalla de Windows (HU-23).

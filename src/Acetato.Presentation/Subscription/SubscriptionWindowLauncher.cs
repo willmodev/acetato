@@ -8,10 +8,9 @@ namespace Acetato.Presentation.Subscription;
 
 /// <summary>
 /// Abre la ventanita de suscripción (HU-40) con una sola instancia: si ya está abierta, la
-/// trae al frente. Cada apertura crea su ViewModel. Si Acetato queda desbloqueado por
-/// cualquier camino, la cierra. Público porque lo usan los ViewModels públicos de la bandeja.
+/// trae al frente. Cada apertura crea su ViewModel. Cerrarla no cierra Acetato.
 /// </summary>
-public sealed class SubscriptionWindowLauncher
+public sealed class SubscriptionWindowLauncher : ISubscriptionPrompt
 {
     private readonly SubscriptionGate _gate;
     private readonly IWindowDragHandler _dragHandler;
@@ -22,8 +21,10 @@ public sealed class SubscriptionWindowLauncher
         ArgumentNullException.ThrowIfNull(gate);
         _gate = gate;
         _dragHandler = dragHandler;
-        _gate.Changed += OnGateChanged;
     }
+
+    /// <inheritdoc />
+    public bool IsOpen => _window is not null;
 
     /// <summary>Abre la ventanita o trae al frente la que ya existe.</summary>
     public void Open()
@@ -38,20 +39,22 @@ public sealed class SubscriptionWindowLauncher
         _ = _window.Activate();
     }
 
+    /// <summary>Cierra la ventanita si está abierta.</summary>
+    public void Close() => _window?.Close();
+
     private SubscriptionWindow CreateWindow()
     {
         var viewModel = new SubscriptionPromptViewModel(_gate, _dragHandler);
         var window = new SubscriptionWindow { DataContext = viewModel };
-        viewModel.CloseRequested += (_, _) => window.Close();
+        // Una ventana ya cerrada no se puede volver a cerrar: solo se cierra la vigente.
+        viewModel.CloseRequested += (_, _) =>
+        {
+            if (ReferenceEquals(_window, window))
+            {
+                window.Close();
+            }
+        };
         window.Closed += (_, _) => _window = null;
         return window;
-    }
-
-    private void OnGateChanged(object? sender, EventArgs e)
-    {
-        if (_gate.IsUnlocked)
-        {
-            _window?.Close();
-        }
     }
 }
