@@ -140,8 +140,13 @@ public partial class App : System.Windows.Application
     // el coordinador ya sigue el estado del overlay y registra los atajos de dibujo al
     // mostrarse. Abierta al iniciar Windows (HU-37) no muestra nada: Ctrl+Alt+D o la
     // bandeja la muestran. Un fallo aquí lo anota el manejador de errores de tareas.
-    private void StartSubscription() =>
-        _ = _services!.GetRequiredService<SubscriptionLock>().StartAsync(_launchMode);
+    // Luego, la pregunta diaria, en el hilo de la interfaz.
+    private void StartSubscription()
+    {
+        var services = _services!;
+        _ = services.GetRequiredService<SubscriptionLock>().StartAsync(_launchMode);
+        services.GetRequiredService<DailySubscriptionCheck>().Start(SynchronizationContext.Current!);
+    }
 
     // Asigna el DataContext de la barra (HU-10) fuera del contenedor para romper
     // el ciclo OverlayController → IToolbarSurface → ToolbarWindow → ToolbarViewModel
@@ -289,6 +294,7 @@ public partial class App : System.Windows.Application
         services.AddSingleton<SubscriptionWindowLauncher>();
         services.AddSingleton<ISubscriptionPrompt>(sp => sp.GetRequiredService<SubscriptionWindowLauncher>());
         services.AddSingleton<SubscriptionLock>();
+        services.AddSingleton<DailySubscriptionCheck>();
     }
 
     // Estado del trazo activo (HU-05/06) y recorte de pantalla de Windows (HU-23).
