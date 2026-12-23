@@ -2,6 +2,7 @@ using System.Windows.Threading;
 using Acetato.Application.Abstractions;
 using Acetato.Application.Overlay;
 using Acetato.Domain;
+using Acetato.Presentation.Subscription;
 
 namespace Acetato.Presentation.Overlay;
 
@@ -10,24 +11,27 @@ namespace Acetato.Presentation.Overlay;
 /// de UI (los eventos del servicio de atajos llegan en su hilo de bombeo). El
 /// mapeo es un diccionario para escalar a N atajos sin un switch que dispararía
 /// la complejidad permitida. Las acciones de dibujo van por el
-/// <see cref="OverlayBroadcaster"/>, que las reparte entre las panes (HU-09).
+/// <see cref="OverlayBroadcaster"/>, que las reparte entre las panes (HU-09). Sin
+/// suscripción (HU-40), cualquier atajo abre la ventanita y no hace nada más.
 /// </summary>
 internal sealed class HotkeyActionRouter
 {
     private readonly Dispatcher _dispatcher;
+    private readonly SubscriptionLock _access;
     private readonly Dictionary<HotkeyAction, Action> _handlers;
 
     public HotkeyActionRouter(
         IOverlayController controller,
         OverlayBroadcaster broadcaster,
-        IToolbarLayout toolbarLayout,
-        IWhiteboard whiteboard,
+        HotkeyRouterTargets targets,
         Dispatcher dispatcher)
     {
+        ArgumentNullException.ThrowIfNull(targets);
         _dispatcher = dispatcher;
+        _access = targets.Access;
         _handlers = BuildHandlers(controller, broadcaster);
-        _handlers[HotkeyAction.CycleWhiteboard] = whiteboard.Cycle;
-        _handlers[HotkeyAction.ToggleToolbarCollapsed] = () => ToggleToolbar(controller, toolbarLayout);
+        _handlers[HotkeyAction.CycleWhiteboard] = targets.Whiteboard.Cycle;
+        _handlers[HotkeyAction.ToggleToolbarCollapsed] = () => ToggleToolbar(controller, targets.ToolbarLayout);
     }
 
     /// <summary>Manejador del evento <c>ActionRequested</c> del servicio de atajos.</summary>
@@ -35,7 +39,8 @@ internal sealed class HotkeyActionRouter
     {
         if (_handlers.TryGetValue(e.Action, out var handler))
         {
-            _ = _dispatcher.BeginInvoke(handler);
+            // El bloqueo se mira en el hilo de la interfaz, donde cambia.
+            _ = _dispatcher.BeginInvoke(() => _access.Run(handler));
         }
     }
 

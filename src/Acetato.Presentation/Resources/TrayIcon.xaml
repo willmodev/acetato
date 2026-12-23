@@ -23,6 +23,7 @@
             <ContextMenu>
                 <MenuItem Header="{loc:T Tray.Activate}" Tag="activate" />
                 <MenuItem Header="{loc:T Tray.Settings}" Tag="settings" />
+                <MenuItem Header="{loc:T Subscription.TrayItem}" Tag="subscription" />
                 <Separator />
                 <MenuItem Header="{loc:T Tray.Exit}" Tag="exit" />
             </ContextMenu>

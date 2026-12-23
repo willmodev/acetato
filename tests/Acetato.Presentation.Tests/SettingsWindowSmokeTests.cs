@@ -64,7 +64,7 @@ public sealed class SettingsWindowSmokeTests
     }
 
     [Fact]
-    public void Settings_window_ends_with_the_about_block()
+    public void Settings_window_ends_with_the_subscription_and_about_blocks()
     {
         var (texts, buttons) = WpfTestHost.Run(() => WithContent(content => (
             VisualTree.Descendants<TextBlock>(content).Select(text => text.Text).ToList(),
@@ -72,12 +72,14 @@ public sealed class SettingsWindowSmokeTests
 
         texts.Should().ContainInOrder(
             "Solo al dibujar",
+            "Suscripción",
+            "Activa",
             "Acerca de",
             "Acetato 0.9.0",
             "Crea un .zip en el escritorio para enviarlo a soporte",
             "Ver bienvenida");
         texts[^1].Should().Be("Ver bienvenida");
-        buttons.Should().Contain(["Copiar versión", "Reportar problema", "Ver bienvenida"]);
+        buttons.Should().Contain(["Administrar suscripción", "Copiar versión", "Reportar problema", "Ver bienvenida"]);
     }
 
     // Carga la ventana, hace el layout de su contenido y lee lo que pide el test.

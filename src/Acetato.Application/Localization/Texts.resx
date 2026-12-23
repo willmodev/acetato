@@ -388,4 +388,48 @@
   <data name="Settings.LanguageEnglish" xml:space="preserve">
     <value>English</value>
   </data>
+  <!-- Suscripción (HU-40): la ventanita y el menú del ícono junto al reloj -->
+  <data name="Subscription.Title" xml:space="preserve">
+    <value>Prueba Acetato 7 días gratis</value>
+  </data>
+  <data name="Subscription.Body" xml:space="preserve">
+    <value>La Microsoft Store pide una tarjeta y cobra al terminar la prueba, salvo que se cancele antes.</value>
+  </data>
+  <data name="Subscription.StartTrial" xml:space="preserve">
+    <value>Empezar prueba</value>
+  </data>
+  <data name="Subscription.AlreadySubscribed" xml:space="preserve">
+    <value>Ya tengo suscripción</value>
+  </data>
+  <data name="Subscription.ConnectionError" xml:space="preserve">
+    <value>No se pudo comprobar. Revisa tu conexión</value>
+  </data>
+  <data name="Subscription.Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Subscription.TrayItem" xml:space="preserve">
+    <value>Suscripción de Acetato</value>
+  </data>
+  <!-- Bloque Suscripción de Ajustes (HU-40). TrialDateFormat es el formato de la fecha, sin año -->
+  <data name="Subscription.Heading" xml:space="preserve">
+    <value>Suscripción</value>
+  </data>
+  <data name="Subscription.Manage" xml:space="preserve">
+    <value>Administrar suscripción</value>
+  </data>
+  <data name="Subscription.StateActive" xml:space="preserve">
+    <value>Activa</value>
+  </data>
+  <data name="Subscription.StateTrial" xml:space="preserve">
+    <value>Prueba</value>
+  </data>
+  <data name="Subscription.StateTrialEnds" xml:space="preserve">
+    <value>Prueba: termina el {0}</value>
+  </data>
+  <data name="Subscription.TrialDateFormat" xml:space="preserve">
+    <value>d 'de' MMMM</value>
+  </data>
+  <data name="Subscription.StateNone" xml:space="preserve">
+    <value>Sin suscripción</value>
+  </data>
 </root>

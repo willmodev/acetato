@@ -59,7 +59,7 @@ with its XAML key.
 ## CONTENT FUNDAMENTALS
 
 There is almost no copy in Acetato — that is the point. Text appears only in
-**tooltips, the Settings window and the welcome card.** Rules:
+**tooltips, the Settings window, the welcome card and the subscription window.** Rules:
 
 - **Language: Spanish (es-ES) and US English (en-US)**, chosen in *Ajustes › Idioma*
   (HU-39). Spanish is designed and written first; English follows *WRITING IN
@@ -70,11 +70,13 @@ There is almost no copy in Acetato — that is the point. Text appears only in
   marketing voice, no encouragement. Labels *name* a thing; they never narrate.
   The one exception is the welcome card (HU-38), which speaks once:
   *Te damos la bienvenida a Acetato* (it does not assume the reader's gender)
-  and *Puedes cambiar los atajos en Ajustes*. Still no encouragement or marketing.
+  and *Puedes cambiar los atajos en Ajustes*. The subscription window (HU-40)
+  speaks just enough to decide: *Ya tengo suscripción*, *Revisa tu conexión*.
+  Still no encouragement or marketing.
 - **One or two words, max.** A tooltip is a noun (*Lápiz*) or a short verb
   phrase (*Limpiar todo*). Never a sentence inside the toolbar.
 - **Casing: Sentence case** (*Limpiar todo*, not *Limpiar Todo*). Settings block
-  headings too (*Idioma*, *Inicio*, *Dibujo*, *Siempre activos*, *Solo al dibujar*, *Acerca de*).
+  headings too (*Idioma*, *Inicio*, *Dibujo*, *Siempre activos*, *Solo al dibujar*, *Suscripción*, *Acerca de*).
 - **Settings hints** (one line under an option, `--fg-3`, 11px) may be a short
   phrase with no final period: *Cada tinta pasa a un tono vecino*. Only in
   Settings, never in the toolbar.
@@ -90,10 +92,11 @@ There is almost no copy in Acetato — that is the point. Text appears only in
   otra aplicación*, *Tecla no admitida*, *Usa Ctrl, Alt o Win*, *Mayús necesita
   otro modificador*, *Reservado por Windows*, *No disponible*, *Sin atajo*,
   *Pulsa la combinación…*
-- **Full sentences in three places only:** the error notice, the closing
-  message (see *Errors and About* below) and the welcome card (see *Welcome and
-  start with Windows*). They are the only exceptions to "one or two words",
-  because the user has to understand what happened or how to start.
+- **Full sentences in four places only:** the error notice, the closing
+  message (see *Errors and About* below), the welcome card (see *Welcome and
+  start with Windows*) and the subscription window (see *Subscription*). They
+  are the only exceptions to "one or two words", because the user has to
+  understand what happened, how to start or what they will pay.
 - **Vibe:** calm, instrumental, invisible. When in doubt, remove the word.
 
 Examples (good): `Flecha`, `Grosor`, `Limpiar todo`, `Restaurar todo`.
@@ -149,6 +152,12 @@ Approved keywords. The rest of the copy is translated following this list.
 | Activar dibujo · Salir (tray) | Start drawing · Exit | |
 | Te damos la bienvenida a Acetato · Entendido | Welcome to Acetato · Got it | |
 | Acetato sigue abierto junto al reloj, aunque no se vea | Acetato stays open next to the clock, even when you can't see it | |
+| Suscripción · Suscripción de Acetato · Administrar suscripción | Subscription · Acetato subscription · Manage subscription | |
+| Prueba Acetato 7 días gratis | Try Acetato free for 7 days | |
+| Empezar prueba · Ya tengo suscripción | Start trial · I have a subscription | |
+| La Microsoft Store pide una tarjeta y cobra al terminar la prueba, salvo que se cancele antes | Microsoft Store asks for a card and charges when the trial ends, unless it's canceled first | |
+| No se pudo comprobar. Revisa tu conexión | Couldn't verify. Check your connection | |
+| Prueba: termina el 15 de diciembre · Prueba · Activa · Sin suscripción | Trial: ends December 15 · Trial · Active · No subscription | The date follows the interface language, no year. |
 | Mayús · Espacio · Retroceso · Supr | Shift · Space · Backspace · Del | |
 | Inicio · Fin · RePág · AvPág | Home · End · PgUp · PgDn | |
 
@@ -258,9 +267,9 @@ an eye button that collapses the bar:
 - Remembered between sessions (HU-29): if it was collapsed, it starts collapsed.
 - No animation beyond the instant resize.
 Popovers open directly below their trigger; tooltips too. The welcome card sits
-right below the bar (above it if it does not fit) and follows it. Settings is the only
-other window (480 × 600, own draggable title, *Cerrar* button, *Restaurar todo*
-footer with inline confirmation — never a system dialog). *Restaurar todo*
+right below the bar (above it if it does not fit) and follows it. Settings and the
+subscription window are the only other windows. Settings is 480 × 600, own draggable title, *Cerrar* button, *Restaurar todo*
+footer with inline confirmation — never a system dialog. *Restaurar todo*
 resets shortcuts only, not the *Dibujo* options nor the language.
 
 **Acerca de** (HU-33) is Settings' last block, after the shortcuts: a row with
@@ -307,6 +316,46 @@ No new colors, no accent.
   card waits for that. Windows keeps the state: turned off in Task Manager, the
   switch shows off. If Windows refuses the change, the switch goes back and the
   hint reads *No se pudo cambiar* (`--fg-3`, not `--danger`).
+
+**Subscription (HU-40).** See
+[`preview/subscription-window.html`](./preview/subscription-window.html) and
+[`preview/settings-panel.html`](./preview/settings-panel.html). Acetato only
+works with an active or trial subscription. The 7-day trial comes from the
+Microsoft Store, which asks for a card.
+
+- **Locked.** With no subscription there is no layer and no bar. Any Acetato
+  shortcut opens the subscription window without drawing or changing anything,
+  and the tray menu offers only *Suscripción de Acetato* and *Salir*. Started
+  with Windows, nothing shows on screen: only the tray icon.
+- **Subscription window.** A normal window like Settings, smaller: 360px wide,
+  as tall as its content, `--chrome-solid`, `--stroke-1` border, no Windows
+  title bar, centered, on top and with its taskbar button. A 48px draggable
+  header with the title *Prueba Acetato 7 días gratis* (12px 600) and *Cerrar*.
+  Body (`--s-5` sides, like Settings): one sentence, 12px `--fg-2`: *La
+  Microsoft Store pide una tarjeta y cobra al terminar la prueba, salvo que se
+  cancele antes.* Footer on the right: *Ya tengo suscripción* as a Settings text
+  button and *Empezar prueba* as the welcome card's button (12px 500, `--fg-1`
+  on `--hover`, `--r-swatch`; hover `--press`). No accent: nothing is being chosen.
+- While Acetato asks, both buttons are disabled (`--fg-3`, no hover, no hand
+  cursor); no spinner. With no answer, *No se pudo comprobar. Revisa tu conexión*
+  (11px, `--fg-1`, not `--danger`) appears below the sentence and the window
+  stays open.
+- **Unlocked.** On trial or active the window closes by itself and the layer
+  and the bar appear without restarting; the welcome card follows if it was
+  never seen. The tray menu goes back to normal.
+- Closing the window does not close Acetato: the tray icon stays. There is only
+  one: opening it again brings it to the front.
+- **Settings block *Suscripción*,** right before *Acerca de*: one row with the
+  state (12px) and the text button *Administrar suscripción* on the right, which
+  opens the Microsoft account (`https://account.microsoft.com/services`) in the
+  browser. The state reads *Prueba: termina el 15 de diciembre* (date in the
+  interface language, no year), *Prueba* if the date is unknown, *Activa* or
+  *Sin suscripción*. No hint, no accent, and no pop-up when the trial is about
+  to end.
+- **Never mid-stroke.** Acetato asks again when it opens and once a day; if the
+  subscription ended, it locks at that check.
+- **Avoid:** logo, illustration, feature list, price, countdown or accent on
+  *Empezar prueba*.
 
 **Errors and About (HU-32).** Acetato logs every error locally and asks nothing
 of the user while it can stay open.
