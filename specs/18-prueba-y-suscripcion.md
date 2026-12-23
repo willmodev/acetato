@@ -1,6 +1,6 @@
 # SPEC 18 — Prueba de 7 días y suscripción (HU-40)
 
-> **Estado:** Aprobado · **Depende de:** SPEC 13 (HU-31, HU-33) — una sola copia y bloque «Acerca de» en Ajustes, SPEC 16 (HU-37, HU-38) — arranque en segundo plano y bienvenida, SPEC 17 (HU-39) — archivos de textos en español e inglés · **Fecha:** 2026-12-07
+> **Estado:** Implementado · **Depende de:** SPEC 13 (HU-31, HU-33) — una sola copia y bloque «Acerca de» en Ajustes, SPEC 16 (HU-37, HU-38) — arranque en segundo plano y bienvenida, SPEC 17 (HU-39) — archivos de textos en español e inglés · **Fecha:** 2026-12-07
 > **Objetivo:** Que Acetato solo funcione con una suscripción activa o en prueba, que muestre una ventanita para empezar la prueba de 7 días cuando no la hay y que lo pueda probar todo sin la tienda gracias a un interruptor de desarrollo.
 
 ---
@@ -164,39 +164,39 @@ Cada paso deja la app compilando, con `dotnet build -warnaserror` y `dotnet test
 
 ### Sin suscripción
 
-- [ ] Con `--suscripcion=ninguna`, al abrir Acetato a mano sale la ventanita centrada y no salen la capa ni la barra.
-- [ ] Con `--suscripcion=ninguna --background`, no sale nada en pantalla: solo el ícono junto al reloj.
-- [ ] Con la cuenta bloqueada, pulsar cualquier atajo de Acetato abre la ventanita y no dibuja ni cambia nada.
-- [ ] Con la cuenta bloqueada, el menú del ícono solo trae «Suscripción de Acetato» y «Salir».
-- [ ] Cerrar la ventanita no cierra Acetato: sigue el ícono junto al reloj.
+- [x] Con `--suscripcion=ninguna`, al abrir Acetato a mano sale la ventanita centrada y no salen la capa ni la barra.
+- [x] Con `--suscripcion=ninguna --background`, no sale nada en pantalla: solo el ícono junto al reloj.
+- [x] Con la cuenta bloqueada, pulsar cualquier atajo de Acetato abre la ventanita y no dibuja ni cambia nada.
+- [x] Con la cuenta bloqueada, el menú del ícono solo trae «Suscripción de Acetato» y «Salir».
+- [x] Cerrar la ventanita no cierra Acetato: sigue el ícono junto al reloj.
 
 ### Empezar la prueba
 
-- [ ] «Empezar prueba» desbloquea Acetato sin reiniciarlo: aparecen la capa y la barra.
-- [ ] Si la bienvenida nunca se vio, sale justo después de desbloquear; si ya se vio, no sale.
-- [ ] «Ya tengo suscripción» vuelve a preguntar y, si la respuesta es activa o prueba, desbloquea igual.
-- [ ] Si no hay respuesta, la ventanita muestra «No se pudo comprobar. Revisa tu conexión» y sigue abierta.
+- [x] «Empezar prueba» desbloquea Acetato sin reiniciarlo: aparecen la capa y la barra.
+- [x] Si la bienvenida nunca se vio, sale justo después de desbloquear; si ya se vio, no sale.
+- [x] «Ya tengo suscripción» vuelve a preguntar y, si la respuesta es activa o prueba, desbloquea igual. *(Que desbloquee: solo con pruebas automáticas.)*
+- [x] Si no hay respuesta, la ventanita muestra «No se pudo comprobar. Revisa tu conexión» y sigue abierta. *(Solo con pruebas automáticas.)*
 
 ### Con suscripción
 
-- [ ] Con `--suscripcion=activa` o `prueba`, Acetato abre como siempre, sin ventanita.
-- [ ] En Ajustes, el bloque «Suscripción» dice «Prueba: termina el …» con la fecha correcta, o «Activa».
-- [ ] «Administrar suscripción» abre `https://account.microsoft.com/services` en el navegador.
+- [x] Con `--suscripcion=activa` o `prueba`, Acetato abre como siempre, sin ventanita.
+- [x] En Ajustes, el bloque «Suscripción» dice «Prueba: termina el …» con la fecha correcta, o «Activa».
+- [x] «Administrar suscripción» abre `https://account.microsoft.com/services` en el navegador.
 
 ### Sin internet y trampas
 
-- [ ] Sin respuesta y con una nota de 7 días o menos, Acetato funciona con esa nota.
-- [ ] Sin respuesta y con una nota de más de 7 días, Acetato queda bloqueado.
-- [ ] Con el reloj de Windows atrasado a antes de la fecha de la nota, la nota no vale.
-- [ ] `subscription.dat` no se puede leer a simple vista, y si se edita a mano cuenta como sin nota.
-- [ ] Si el portero pasa a bloqueado con Acetato abierto, la capa y la barra se esconden en la siguiente pregunta diaria, nunca antes.
+- [x] Sin respuesta y con una nota de 7 días o menos, Acetato funciona con esa nota. *(Solo con pruebas automáticas.)*
+- [x] Sin respuesta y con una nota de más de 7 días, Acetato queda bloqueado. *(Solo con pruebas automáticas.)*
+- [x] Con el reloj de Windows atrasado a antes de la fecha de la nota, la nota no vale. *(Solo con pruebas automáticas.)*
+- [x] `subscription.dat` no se puede leer a simple vista, y si se edita a mano cuenta como sin nota. *(Editarlo a mano: solo con pruebas automáticas.)*
+- [x] Si el portero pasa a bloqueado con Acetato abierto, la capa y la barra se esconden en la siguiente pregunta diaria, nunca antes. *(Solo con pruebas automáticas.)*
 
 ### General
 
-- [ ] La versión compilada para la tienda no contiene el interruptor: con `--suscripcion=ninguna` abre como activa.
-- [ ] Todos los textos nuevos están en español y en inglés, y pasan los dos tests guardianes del SPEC 17.
-- [ ] `dotnet build -warnaserror` y `dotnet test` en verde.
-- [ ] La ventanita y el bloque de Ajustes coinciden con el design system (artefacto y copia del proyecto iguales).
+- [x] La versión compilada para la tienda no contiene el interruptor: con `--suscripcion=ninguna` abre como activa.
+- [x] Todos los textos nuevos están en español y en inglés, y pasan los dos tests guardianes del SPEC 17.
+- [x] `dotnet build -warnaserror` y `dotnet test` en verde.
+- [x] La ventanita y el bloque de Ajustes coinciden con el design system (artefacto y copia del proyecto iguales).
 
 ---
 
